@@ -1,0 +1,522 @@
+[
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "initial",
+    "fake": 0,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Dracula",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "2",
+    "fake": 0,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Dracula",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "right",
+    "fake": 0,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "DraculaLight",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "a",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "DraculaLight",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "3",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "DraculaLight",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "c",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "4",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "a",
+    "fake": 1,
+    "open_modals": {
+      "Modal A": true
+    },
+    "overlays": 1,
+    "path": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "b",
+    "fake": 1,
+    "open_modals": {
+      "Modal A": true,
+      "Modal B": true
+    },
+    "overlays": 2,
+    "path": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "c",
+    "fake": 1,
+    "open_modals": {
+      "Modal A": true,
+      "Modal B": true,
+      "Modal C": true
+    },
+    "overlays": 3,
+    "path": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "f",
+    "fake": 1,
+    "open_modals": {
+      "Modal A": true,
+      "Modal B": true,
+      "Modal C": true
+    },
+    "overlays": 4,
+    "path": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "esc",
+    "fake": 1,
+    "open_modals": {
+      "Modal B": true,
+      "Modal C": true
+    },
+    "overlays": 3,
+    "path": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "x",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 1,
+    "path": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "clear",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "5",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      4,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 0,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "p",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      4,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 1,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "settings",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 1,
+    "path": [
+      0,
+      4,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 1,
+    "row": 0,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "down",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 1,
+    "path": [
+      0,
+      4,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 1,
+    "row": 1,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "right",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 1,
+    "path": [
+      0,
+      4,
+      0,
+      0
+    ],
+    "position": 1,
+    "progress": 1,
+    "row": 1,
+    "theme": "Cyberpunk",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "r",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 1,
+    "path": [
+      0,
+      4,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 1,
+    "row": 1,
+    "theme": "Dracula",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "esc",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      0,
+      4,
+      0,
+      0
+    ],
+    "position": 0,
+    "progress": 1,
+    "row": 1,
+    "theme": "Dracula",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      1
+    ],
+    "event": "catalog",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "position": 0,
+    "progress": 1,
+    "row": 1,
+    "theme": "Dracula",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      1,
+      2
+    ],
+    "event": "down",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "position": 0,
+    "progress": 1,
+    "row": 1,
+    "theme": "Dracula",
+    "title": "tuiframework demo"
+  },
+  {
+    "cursor": [
+      2,
+      2
+    ],
+    "event": "right",
+    "fake": 1,
+    "open_modals": {},
+    "overlays": 0,
+    "path": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "position": 0,
+    "progress": 1,
+    "row": 1,
+    "theme": "Dracula",
+    "title": "tuiframework demo"
+  }
+]
