@@ -34,15 +34,18 @@ lint: ## Check all Rust targets with Clippy
 fmt-check: ## Check Rust formatting
 	$(CARGO) fmt --all -- --check
 conformance: ## Run Rust conformance tests using local fixtures offline
-	$(CARGO) test --locked --offline --test conformance --test gallery --test layout --test layout_page --test presentation --example example-demo
+	$(CARGO) test --locked --offline --tests --examples
 parity-report-check: ## Verify the published per-fixture Rust evidence offline
 	$(PYTHON) conformance/report.py --check
-source-parity-check: ## Require a passing Rust test for every Go framework inventory entry
+source-parity-check: ## Require passing Rust tests for all in-scope Go framework and layout entries
 	$(PYTHON) conformance/check-source-evidence.py --require-complete
+	$(PYTHON) conformance/check-layout-evidence.py
 reference: ## Regenerate reference fixtures using Go and the pinned local repositories
 	$(PYTHON) conformance/regenerate.py --framework "$(FRAMEWORK)" --stickers "$(STICKERS)"
+	$(PYTHON) tests/layout_oracle/regenerate.py --stickers "$(STICKERS)"
 reference-check: ## Compare regenerated Go fixtures with the committed reference data
 	$(PYTHON) conformance/regenerate.py --framework "$(FRAMEWORK)" --stickers "$(STICKERS)" --check
+	$(PYTHON) tests/layout_oracle/regenerate.py --stickers "$(STICKERS)" --check
 test-terminal: ## Exercise the gallery and each numbered target in a pseudo-terminal
 	@$(CARGO) build --quiet --locked --example gallery
 	$(PYTHON) conformance/gallery_pty.py

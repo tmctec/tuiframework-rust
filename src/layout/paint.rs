@@ -1,34 +1,57 @@
 use super::geometry::{horizontal_offset, inset, vertical_offset};
+use super::rich::Attributes;
 use super::*;
+use crate::overlays::Paint;
+use ratatui::style::Color;
 use ratatui::style::Modifier;
 use ratatui::text::StyledGrapheme;
 use unicode_width::UnicodeWidthStr;
 
 impl FlexBox {
-    pub(super) fn paint(&self, area: Rect, clip: Rect, buffer: &mut Buffer) -> GridGeometry {
+    pub(super) fn paint(
+        &self,
+        area: Rect,
+        clip: Rect,
+        buffer: &mut Buffer,
+        attrs: &mut Attributes,
+    ) -> GridGeometry {
         let geometry = self.geometry(area);
-        self.decoration.paint(area, clip, buffer);
+        self.decoration.paint(area, clip, buffer, &self.effects);
+        attrs.group(
+            self.decoration.inner(area).intersection(clip),
+            &self.effects,
+        );
         let inside = geometry.content.intersection(clip);
         for (track, bounds) in self.tracks.iter().zip(&geometry.tracks) {
             let track_style = track.decoration.resolved(self.decoration);
-            track_style.paint(bounds.outer, inside, buffer);
+            track_style.paint(bounds.outer, inside, buffer, &track.effects);
+            attrs.group(bounds.content.intersection(inside), &track.effects);
             for (cell, bounds) in track.cells.iter().zip(&bounds.cells) {
                 if bounds.outer.is_empty() {
                     continue;
                 }
                 let visible = bounds.visible.intersection(inside);
-                let style = cell.decoration.resolved(track_style);
-                style.paint(bounds.outer, visible, buffer);
+                let mut style = cell.decoration.resolved(track_style);
+                if cell.effects.underline > 0 {
+                    style.text = style.text.add_modifier(Modifier::UNDERLINED);
+                }
+                style.paint(bounds.outer, visible, buffer, &cell.effects);
                 let area = bounds.content;
                 let clip = visible.intersection(area);
+                let mut target = TextTarget {
+                    style,
+                    area,
+                    visible,
+                    buffer,
+                    attrs,
+                    effects: &cell.effects,
+                };
                 match &cell.content {
-                    Content::Text(text) => draw_text(text, style, area, clip, buffer),
-                    Content::Generator(generate) => {
-                        let text = generate(area.width, area.height);
-                        draw_text(&text, style, area, clip, buffer);
-                    }
+                    Content::Text(text) => target.draw_text(text),
+                    Content::Generator(generate) => target.draw_text(&generate(*bounds)),
+                    Content::Ansi(s) => target.draw_ansi(s),
                     Content::Grid(grid) => {
-                        grid.paint(area, clip, buffer);
+                        grid.paint(area, clip, buffer, attrs);
                     }
                     Content::Widget(draw) if !clip.is_empty() => {
                         // A widget can write throughout its buffer. Isolate it from sibling cells.
@@ -41,15 +64,55 @@ impl FlexBox {
                     Content::Widget(_) => {}
                 }
             }
+            container_lines(track_style, bounds.content.intersection(inside), buffer);
         }
+        container_lines(self.decoration, inside, buffer);
         geometry
     }
 }
 
+fn container_lines(style: BoxStyle, area: Rect, buffer: &mut Buffer) {
+    let lines = style.text.add_modifier & (Modifier::UNDERLINED | Modifier::CROSSED_OUT);
+    if !area.is_empty() && !lines.is_empty() {
+        buffer.set_style(area, Style::new().add_modifier(lines));
+    }
+}
+
 impl BoxStyle {
-    fn paint(self, area: Rect, clip: Rect, buffer: &mut Buffer) {
-        let frame = inset(area, self.margin);
-        let visible = frame.intersection(clip);
+    fn paint(self, area: Rect, clip: Rect, buffer: &mut Buffer, effects: &TextEffects) {
+        let mut frame = inset(area, self.margin);
+        let sides = self.border_padding();
+        frame.width = frame.width.max(
+            sides
+                .left
+                .saturating_add(sides.right)
+                .saturating_add(self.padding.left)
+                .saturating_add(self.padding.right),
+        );
+        if area.height
+            < self
+                .margin
+                .top
+                .saturating_add(self.margin.bottom)
+                .saturating_add(sides.top)
+                .saturating_add(sides.bottom)
+        {
+            frame.height = sides
+                .top
+                .saturating_add(sides.bottom)
+                .saturating_add(self.padding.top)
+                .saturating_add(self.padding.bottom)
+                .saturating_add(1);
+        }
+        let outer = area.intersection(clip);
+        if !outer.is_empty() {
+            if let Some(ch) = self.margin_char {
+                for pos in outer.positions().filter(|pos| !frame.contains(*pos)) {
+                    buffer[pos].set_char(ch);
+                }
+            }
+        }
+        let visible = frame.intersection(outer);
         if visible.is_empty() {
             return;
         }
@@ -61,6 +124,9 @@ impl BoxStyle {
                 let bg = self.text.bg.unwrap_or(cell.bg);
                 cell.reset();
                 cell.set_bg(bg);
+                if let Some(color) = self.text.underline_color {
+                    cell.underline_color = color;
+                }
             }
         }
         if let Some(border) = self.border {
@@ -84,14 +150,59 @@ impl BoxStyle {
                 buffer[p]
                     .set_symbol(if border.hidden { " " } else { glyph })
                     .set_style(border.style);
+                if effects.border_gradient.len() > 1 {
+                    let (w, h) = (usize::from(frame.width), usize::from(frame.height));
+                    let (x, y) = (usize::from(p.x - frame.x), usize::from(p.y - frame.y));
+                    let total = (w + h) * 2;
+                    let index = if top {
+                        x
+                    } else if bottom {
+                        w + h + w + 1 - x
+                    } else if left {
+                        total - y
+                    } else {
+                        w + 1 + y
+                    };
+                    let stops = &effects.border_gradient;
+                    let segments = stops.len() - 1;
+                    let mut start = 0;
+                    for i in 0..segments {
+                        let count = total / segments + usize::from(i < total % segments);
+                        if index < start + count || i + 1 == segments {
+                            buffer[p].set_fg(crate::styles::blend(
+                                stops[i],
+                                stops[i + 1],
+                                index.saturating_sub(start) as f64
+                                    / count.saturating_sub(1).max(1) as f64,
+                            ));
+                            break;
+                        }
+                        start += count;
+                    }
+                }
             }
         }
     }
 }
 
+#[derive(Clone, Copy)]
+struct Glyph<'a> {
+    symbol: &'a str,
+    style: Style,
+    paint: Option<&'a Paint>,
+}
+impl<'a> From<StyledGrapheme<'a>> for Glyph<'a> {
+    fn from(g: StyledGrapheme<'a>) -> Self {
+        Self {
+            symbol: g.symbol,
+            style: g.style,
+            paint: None,
+        }
+    }
+}
 struct Wrapped<'a> {
     width: usize,
-    glyphs: Vec<StyledGrapheme<'a>>,
+    glyphs: Vec<Glyph<'a>>,
 }
 
 impl<'a> Wrapped<'a> {
@@ -101,7 +212,7 @@ impl<'a> Wrapped<'a> {
             glyphs: Vec::new(),
         }
     }
-    fn add(&mut self, glyph: StyledGrapheme<'a>) {
+    fn add(&mut self, glyph: Glyph<'a>) {
         self.width += glyph.symbol.width();
         self.glyphs.push(glyph);
     }
@@ -111,10 +222,7 @@ impl<'a> Wrapped<'a> {
     }
 }
 
-fn wrap_line<'a>(
-    glyphs: impl Iterator<Item = StyledGrapheme<'a>>,
-    limit: usize,
-) -> Vec<Wrapped<'a>> {
+fn wrap_line<'a>(glyphs: impl Iterator<Item = Glyph<'a>>, limit: usize) -> Vec<Wrapped<'a>> {
     let mut rows = Vec::new();
     let mut row = Wrapped::new();
     let mut word = Wrapped::new();
@@ -136,7 +244,10 @@ fn wrap_line<'a>(
         if glyph.symbol == "\t" || break_space {
             flush(&mut row, &mut word, &mut space);
             for _ in 0..if glyph.symbol == "\t" { 4 } else { 1 } {
-                space.add(StyledGrapheme::new(" ", glyph.style));
+                space.add(Glyph {
+                    symbol: " ",
+                    ..glyph
+                });
             }
             continue;
         }
@@ -174,7 +285,7 @@ fn fitted_rows<'a>(
     let mut rows = Vec::new();
     for line in &text.lines {
         let align = line.alignment.or(text.alignment).unwrap_or(horizontal);
-        let glyphs = || line.styled_graphemes(text.style);
+        let glyphs = || line.styled_graphemes(text.style).map(Glyph::from);
         let safe = line.width() <= usize::from(width)
             && line.spans.iter().all(|s| !s.content.contains(['\t', '\r']));
         if safe {
@@ -252,35 +363,120 @@ pub fn place_text(
     Text::from(lines)
 }
 
-fn draw_text(text: &Text<'_>, style: BoxStyle, area: Rect, clip: Rect, buffer: &mut Buffer) {
-    if clip.is_empty() || text.lines.is_empty() {
-        return;
-    }
-    let rows = fitted_rows(text, area.width, area.height, style.horizontal);
-    let top = area.y + vertical_offset(area.height - rows.len() as u16, style.vertical);
-    for (n, (row, align)) in rows.into_iter().enumerate() {
-        let y = top + n as u16;
-        if y < clip.y || y >= clip.bottom() {
-            continue;
+struct TextTarget<'a> {
+    style: BoxStyle,
+    area: Rect,
+    visible: Rect,
+    buffer: &'a mut Buffer,
+    attrs: &'a mut Attributes,
+    effects: &'a TextEffects,
+}
+impl TextTarget<'_> {
+    fn draw_text(&mut self, text: &Text<'_>) {
+        if self.visible.intersection(self.area).is_empty() {
+            return;
         }
-        let w = row.width.min(usize::from(area.width)) as u16;
-        let mut x = area.x + horizontal_offset(area.width - w, align, false);
-        for glyph in row.glyphs {
-            let width = glyph.symbol.width() as u16;
-            let end = x.saturating_add(width);
-            if end > clip.right() {
+        self.draw_rows(fitted_rows(
+            text,
+            self.area.width,
+            self.area.height,
+            self.style.horizontal,
+        ));
+    }
+    fn draw_ansi(&mut self, input: &str) {
+        if self.visible.intersection(self.area).is_empty() {
+            return;
+        }
+        let content =
+            crate::overlays::parse_ansi_lines(&input.replace("\t", "    ").replace("\r\n", "\n"));
+        let mut rows = Vec::new();
+        for line in &content {
+            let glyphs = line.iter().filter(|c| c.width > 0).map(|c| {
+                let mut style = c.paint.style();
+                if c.paint.foreground == Color::Reset {
+                    style.fg = None;
+                }
+                if c.paint.background == Color::Reset {
+                    style.bg = None;
+                }
+                if c.paint.underline_color == Color::Reset {
+                    style.underline_color = None;
+                }
+                Glyph {
+                    symbol: c.symbol.as_str(),
+                    style,
+                    paint: Some(&c.paint),
+                }
+            });
+            for row in wrap_line(glyphs, self.area.width.into()) {
+                rows.push((row, self.style.horizontal));
+                if rows.len() == usize::from(self.area.height) {
+                    break;
+                }
+            }
+            if rows.len() == usize::from(self.area.height) {
                 break;
             }
-            if width != 0 && x >= clip.x {
-                buffer.set_stringn(
-                    x,
-                    y,
-                    glyph.symbol,
-                    width as usize,
-                    style.text.patch(glyph.style),
+        }
+        self.draw_rows(rows);
+    }
+    fn draw_rows(&mut self, rows: Vec<(Wrapped<'_>, Alignment)>) {
+        let (area, visible, style) = (self.area, self.visible, self.style);
+        let clip = visible.intersection(area);
+        let buffer = &mut self.buffer;
+        let top = area.y + vertical_offset(area.height - rows.len() as u16, style.vertical);
+        let line_count = rows.len();
+        for (n, (row, align)) in rows.into_iter().enumerate() {
+            let y = top + n as u16;
+            if y < clip.y || y >= clip.bottom() {
+                continue;
+            }
+            let w = row.width.min(usize::from(area.width)) as u16;
+            let mut x = area.x + horizontal_offset(area.width - w, align, false);
+            if !self.effects.hyperlink.is_empty() && line_count > 1 {
+                let start = if n == 0 { x.max(visible.x) } else { visible.x };
+                let end = if n + 1 == line_count {
+                    x.saturating_add(w).min(visible.right())
+                } else {
+                    visible.right()
+                };
+                self.attrs.group(
+                    Rect::new(start, y, end.saturating_sub(start), 1),
+                    self.effects,
                 );
             }
-            x = end;
+            if let Some(ch) = style.padding_char {
+                for col in (x.saturating_sub(style.padding.left)..x).chain(
+                    x.saturating_add(w)..x.saturating_add(w).saturating_add(style.padding.right),
+                ) {
+                    if visible.contains(Position::new(col, y)) {
+                        buffer[(col, y)].set_char(ch);
+                    }
+                }
+            }
+            for glyph in row.glyphs {
+                let width = glyph.symbol.width() as u16;
+                let end = x.saturating_add(width);
+                if end > clip.right() {
+                    break;
+                }
+                if width != 0 && x >= clip.x {
+                    let p = Position::new(x, y);
+                    self.attrs
+                        .set(p, &self.effects.hyperlink, self.effects.underline);
+                    if let Some(paint) = glyph.paint {
+                        self.attrs.set(p, &paint.hyperlink, paint.underline);
+                    }
+                    buffer.set_stringn(
+                        x,
+                        y,
+                        glyph.symbol,
+                        width as usize,
+                        style.text.patch(glyph.style),
+                    );
+                }
+                x = end;
+            }
         }
     }
 }

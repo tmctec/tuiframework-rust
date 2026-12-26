@@ -12,6 +12,8 @@ pub struct CellBounds {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TrackBounds {
+    /// Full layout rectangle before row alignment and clipping to its shown width.
+    pub allocated: Rect,
     pub outer: Rect,
     pub content: Rect,
     pub cells: Vec<CellBounds>,
@@ -52,12 +54,12 @@ impl BoxStyle {
         Self {
             text: parent.text.patch(self.text),
             border: self.border.or(parent.border),
-            horizontal: if self.horizontal == Alignment::Left {
+            horizontal: if !self.own_horizontal && self.horizontal == Alignment::Left {
                 parent.horizontal
             } else {
                 self.horizontal
             },
-            vertical: if self.vertical == VerticalAlignment::Top {
+            vertical: if !self.own_vertical && self.vertical == VerticalAlignment::Top {
                 parent.vertical
             } else {
                 self.vertical
@@ -162,6 +164,18 @@ impl Cell {
 }
 
 impl FlexBox {
+    fn track_offset(&self, gap: u16, round_up: bool) -> u16 {
+        if let Some(pos) = self.track_fraction {
+            let raw = f64::from(gap) * pos.clamp(0., 1.);
+            if round_up {
+                raw.round() as u16
+            } else {
+                gap - (f64::from(gap) - raw).round() as u16
+            }
+        } else {
+            horizontal_offset(gap, self.track_alignment, round_up)
+        }
+    }
     pub fn geometry(&self, area: Rect) -> GridGeometry {
         let content = self.decoration.inner(area);
         let columns = self.direction == Direction::Columns;
@@ -243,15 +257,12 @@ impl FlexBox {
             }
             measured.push((width, outer.height, style, dimensions));
         }
-        let mut x = content.x.saturating_add(horizontal_offset(
-            content.width.saturating_sub(group_width),
-            if columns {
-                self.track_alignment
-            } else {
-                self.decoration.horizontal
-            },
-            false,
-        ));
+        let gap = content.width.saturating_sub(group_width);
+        let mut x = content.x.saturating_add(if columns {
+            self.track_offset(gap, false)
+        } else {
+            horizontal_offset(gap, self.decoration.horizontal, false)
+        });
         let mut y = content.y.saturating_add(if columns {
             0
         } else {
@@ -265,11 +276,7 @@ impl FlexBox {
             let track_x = if columns {
                 x
             } else {
-                x.saturating_add(horizontal_offset(
-                    group_width.saturating_sub(width),
-                    self.track_alignment,
-                    true,
-                ))
+                x.saturating_add(self.track_offset(group_width.saturating_sub(width), true))
             };
             let outer = Rect::new(track_x, y, width, height);
             let inner = style.inner(outer);
@@ -315,6 +322,12 @@ impl FlexBox {
                 })
                 .collect();
             tracks.push(TrackBounds {
+                allocated: Rect::new(
+                    outer.x,
+                    outer.y,
+                    if columns { width } else { content.width },
+                    height,
+                ),
                 outer,
                 content: inner,
                 cells,

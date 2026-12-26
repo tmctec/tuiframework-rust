@@ -262,7 +262,8 @@ impl Editor {
                 row.push(decorated(c,i,b).generator(move|w,h|{
                 if menu{let text=if let Some(f)=field{format!("[{l}] SETTING\n\n{}:\n{input}_\n\n[ENTER] accept\n[0-9] type new value\n[ESC] cancel",["Fixed Width","Fixed Height","Width Ratio","Height Ratio"][f])}
                     else{format!("[{l}] CONFIG\n\nWidth:  {}\nHeight: {}\n\n[w] toggle & set width\n[h] toggle & set height\n\n[ESC] to exit",formodes[0],formodes[1])};
-                    return centered(text,w,h).style(Style::new().bg(rgb24(0x1a1a1a)).fg(rgb24(if field.is_some(){0x00ff00}else{0xffffff})))
+                    let fg=rgb24(if field.is_some(){0x00ff00}else{0xffffff});
+                    return centered(Text::styled(text,Style::new().fg(fg)),w,h).style(Style::new().bg(rgb24(0x1a1a1a)))
                 }
                 if hide{return Text::default()}
                 let d=if b==0{0}else{2};

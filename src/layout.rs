@@ -2,6 +2,8 @@
 mod bands;
 mod geometry;
 mod paint;
+mod rich;
+pub use rich::TextEffects;
 
 use std::sync::Arc;
 
@@ -60,6 +62,11 @@ pub struct BoxStyle {
     pub horizontal: Alignment,
     pub vertical: VerticalAlignment,
     pub pass_style: bool,
+    /// Explicit start alignments override alignments inherited from a parent.
+    pub own_horizontal: bool,
+    pub own_vertical: bool,
+    pub padding_char: Option<char>,
+    pub margin_char: Option<char>,
 }
 
 type DrawWidget = dyn Fn(Rect, &mut Buffer);
@@ -67,7 +74,8 @@ type DrawWidget = dyn Fn(Rect, &mut Buffer);
 #[derive(Clone)]
 enum Content {
     Text(Text<'static>),
-    Generator(Arc<dyn Fn(u16, u16) -> Text<'static>>),
+    Generator(Arc<dyn Fn(CellBounds) -> Text<'static>>),
+    Ansi(String),
     Grid(Box<FlexBox>),
     Widget(Arc<DrawWidget>),
 }
@@ -83,6 +91,7 @@ pub struct Cell {
     pub fixed_width: u16,
     pub fixed_height: u16,
     pub decoration: BoxStyle,
+    pub effects: TextEffects,
     content: Content,
 }
 
@@ -97,6 +106,7 @@ impl Cell {
             fixed_width: 0,
             fixed_height: 0,
             decoration: BoxStyle::default(),
+            effects: TextEffects::default(),
             content: Content::Text(Text::default()),
         }
     }
@@ -126,8 +136,30 @@ impl Cell {
         self.content = Content::Text(text.into());
     }
     pub fn generator(mut self, generate: impl Fn(u16, u16) -> Text<'static> + 'static) -> Self {
+        self.content = Content::Generator(Arc::new(move |b| {
+            generate(b.content.width, b.content.height)
+        }));
+        self
+    }
+    pub fn positioned_generator(
+        mut self,
+        generate: impl Fn(CellBounds) -> Text<'static> + 'static,
+    ) -> Self {
         self.content = Content::Generator(Arc::new(generate));
         self
+    }
+    pub fn ansi(mut self, value: impl Into<String>) -> Self {
+        self.content = Content::Ansi(value.into());
+        self
+    }
+    /// Evaluates the content at the allocated bounds before fitting it to the grid.
+    pub fn content_at(&self, bounds: CellBounds) -> Option<Text<'static>> {
+        match &self.content {
+            Content::Text(t) => Some(t.clone()),
+            Content::Generator(f) => Some(f(bounds)),
+            Content::Ansi(s) => Some(Text::raw(s.clone())),
+            _ => None,
+        }
     }
     pub fn nested(mut self, grid: FlexBox) -> Self {
         self.content = Content::Grid(Box::new(grid));
@@ -162,6 +194,8 @@ impl Cell {
     }
     pub fn align(mut self, x: Alignment, y: VerticalAlignment) -> Self {
         self.decoration.horizontal = x;
+        self.decoration.own_horizontal = true;
+        self.decoration.own_vertical = true;
         self.decoration.vertical = y;
         self
     }
@@ -177,6 +211,7 @@ pub struct Row {
     pub cells: Vec<Cell>,
     pub fixed_size: u16,
     pub decoration: BoxStyle,
+    pub effects: TextEffects,
 }
 
 pub type Column = Row;
@@ -203,6 +238,16 @@ impl Row {
         self.decoration = style;
         self
     }
+    pub fn replace_cell(&mut self, index: usize, mut cell: Cell) -> bool {
+        let Some(existing) = self.cells.get_mut(index) else {
+            return false;
+        };
+        if cell.id.is_empty() {
+            cell.id = index.to_string();
+        }
+        *existing = cell;
+        true
+    }
     pub fn by_id(&self, id: &str) -> Option<&Cell> {
         self.cells.iter().find(|cell| cell.id == id)
     }
@@ -223,8 +268,11 @@ pub struct FlexBox {
     pub direction: Direction,
     pub tracks: Vec<Row>,
     pub decoration: BoxStyle,
+    pub effects: TextEffects,
     pub fixed_track_size: u16,
     pub track_alignment: Alignment,
+    /// Fraction of spare space before a short track. Values clamp to the range zero to one.
+    pub track_fraction: Option<f64>,
 }
 
 impl FlexBox {
@@ -272,7 +320,12 @@ impl FlexBox {
     }
 
     pub fn render_with_geometry(&self, area: Rect, buffer: &mut Buffer) -> GridGeometry {
-        self.paint(area, buffer.area.intersection(area), buffer)
+        self.paint(
+            area,
+            buffer.area.intersection(area),
+            buffer,
+            &mut rich::Attributes::default(),
+        )
     }
 }
 

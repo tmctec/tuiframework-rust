@@ -1,0 +1,300 @@
+package	go_symbol	go_source	rust_surface	rust_test
+flexbox	BenchmarkFlexBoxRenderUnchanged	flexbox/bench_test.go:32	FlexBox::render with steady, mutated and resized grids	layout_access::bounded_steady_state_mutation_resize_and_horizontal_renders
+flexbox	BenchmarkFlexBoxRenderOneCellChanged	flexbox/bench_test.go:43	FlexBox::render with steady, mutated and resized grids	layout_access::bounded_steady_state_mutation_resize_and_horizontal_renders
+flexbox	BenchmarkFlexBoxRenderResized	flexbox/bench_test.go:58	FlexBox::render with steady, mutated and resized grids	layout_access::bounded_steady_state_mutation_resize_and_horizontal_renders
+flexbox	BenchmarkHorizontalFlexBoxRenderUnchanged	flexbox/bench_test.go:69	FlexBox::render with steady, mutated and resized grids	layout_access::bounded_steady_state_mutation_resize_and_horizontal_renders
+flexbox	TestLineWidth	flexbox/block_test.go:13	FlexBox public layout and content behavior	layout_access::block_width_clipping_padding_and_joins
+flexbox	TestFitLine	flexbox/block_test.go:30	FlexBox public layout and content behavior	layout_access::block_width_clipping_padding_and_joins
+flexbox	TestTrimInside	flexbox/block_test.go:49	FlexBox public layout and content behavior	layout_sources::test_cell_render_clips_content_not_border,layout_sources::test_cell_render_below_frame_keeps_top
+flexbox	TestBlockFill	flexbox/block_test.go:69	FlexBox public layout and content behavior	layout_access::block_width_clipping_padding_and_joins,layout_sources::test_setters_apply_on_the_next_render
+flexbox	TestBlockJoin	flexbox/block_test.go:82	FlexBox public layout and content behavior	layout_access::block_width_clipping_padding_and_joins
+flexbox	TestBlockStack	flexbox/block_test.go:105	FlexBox public layout and content behavior	layout_sources::test_row_narrower_than_box_is_aligned,layout_sources::test_column_cuts_cells_taller_than_itself
+flexbox	TestOffset	flexbox/block_test.go:133	FlexBox public layout and content behavior	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	TestSpaces	flexbox/block_test.go:154	FlexBox public layout and content behavior	layout_access::block_width_clipping_padding_and_joins
+flexbox	TestBoundsInAFlexBox	flexbox/bounds_test.go:40	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_bounds_in_aflex_box
+flexbox	TestBoundsOfAlignedAndCutRows	flexbox/bounds_test.go:89	FlexBox public layout and content behavior	layout_access::public_track_distribution_and_arbitrary_alignment,layout_sources::test_row_clips_fixed_cell_wider_than_box
+flexbox	TestBoundsInAHorizontalFlexBox	flexbox/bounds_test.go:121	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_bounds_in_ahorizontal_flex_box
+flexbox	TestBoundsMatchTheRender	flexbox/bounds_test.go:166	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_bounds_match_the_render
+flexbox	TestCellAtFindsEveryCellWhereItShows	flexbox/bounds_test.go:254	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_at_finds_every_cell_where_it_shows
+flexbox	Cell	flexbox/cell.go:15	Cell	layout_sources::test_cell_render_fits_content
+flexbox	CellOption	flexbox/cell.go:49	Cell builders	layout_sources::test_new_cell_with_style
+flexbox	WithStyle	flexbox/cell.go:53	Cell::style / Cell::decorated	layout_sources::test_new_cell_with_style
+flexbox	NewCell	flexbox/cell.go:61	Cell::new	layout_sources::example_new_cell
+flexbox	Cell.SetID	flexbox/cell.go:75	Cell::named	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Cell.GetID	flexbox/cell.go:82	Cell::id	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Cell.SetContent	flexbox/cell.go:88	Cell::set_text	layout::go_layout_and_hits_through_resize_and_mutation
+flexbox	Cell.SetContentGenerator	flexbox/cell.go:99	Cell::generator / Cell::positioned_generator	layout_access::live_generator_receives_its_actual_bounds_and_resize
+flexbox	Cell.GetContent	flexbox/cell.go:106	Cell::content_at	layout_access::live_generator_receives_its_actual_bounds_and_resize,layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Cell.SetMinWidth	flexbox/cell.go:119	Cell::min_width	layout::tracks_apply_minima_and_largest_ratio_remainders
+flexbox	Cell.SetFixedWidth	flexbox/cell.go:128	Cell::fixed_width	layout::go_layout_and_hits_through_resize_and_mutation
+flexbox	Cell.SetMinHeigth	flexbox/cell.go:136	Cell::min_height	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	Cell.SetMinHeight	flexbox/cell.go:143	Cell::minimum / Cell::min_height	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	Cell.SetFixedHeight	flexbox/cell.go:152	Cell::fixed_height	layout_access::precalculation_exposes_tracks_without_invoking_content
+flexbox	Cell.SetStyle	flexbox/cell.go:159	Cell::decoration	layout_sources::test_style_passing
+flexbox	Cell.GetStyle	flexbox/cell.go:166	Cell::decoration	layout_sources::test_style_passing
+flexbox	Cell.GetWidth	flexbox/cell.go:172	CellBounds::outer.width	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	Cell.GetHeight	flexbox/cell.go:178	CellBounds::outer.height	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	Cell.GetBounds	flexbox/cell.go:185	CellBounds::outer	layout_sources::test_bounds_in_aflex_box
+flexbox	Cell.GetContentBounds	flexbox/cell.go:193	CellBounds::content	layout_sources::test_bounds_in_aflex_box
+flexbox	TestCellRenderFitsContent	flexbox/cell_test.go:26	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_fits_content
+flexbox	TestCellRenderKeepsTrailingSpacesOnLastLine	flexbox/cell_test.go:35	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_keeps_trailing_spaces_on_last_line
+flexbox	TestCellContentAlignsVertically	flexbox/cell_test.go:46	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_content_aligns_vertically
+flexbox	TestRenderStyledKeepsTrailingSpaces	flexbox/cell_test.go:64	FlexBox public layout and content behavior	layout_access::block_width_clipping_padding_and_joins
+flexbox	TestCellRenderClipsContentNotBorder	flexbox/cell_test.go:77	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_clips_content_not_border
+flexbox	TestCellRenderFrameOnly	flexbox/cell_test.go:85	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_frame_only
+flexbox	TestCellRenderBelowFrameKeepsTop	flexbox/cell_test.go:92	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_below_frame_keeps_top
+flexbox	TestCellRenderZeroHeightHoldsWidth	flexbox/cell_test.go:97	FlexBox public layout and content behavior	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	TestCellRenderZeroWidthHoldsHeight	flexbox/cell_test.go:105	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_zero_width_holds_height
+flexbox	TestCellRenderClipsWrappedContent	flexbox/cell_test.go:110	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_clips_wrapped_content
+flexbox	TestCellRenderPaddingLargerThanContent	flexbox/cell_test.go:119	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_padding_larger_than_content
+flexbox	TestCellRenderKeepsMargins	flexbox/cell_test.go:128	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_render_keeps_margins
+flexbox	TestRowShortCellsKeepBottomBorder	flexbox/cell_test.go:139	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_row_short_cells_keep_bottom_border
+flexbox	TestColumnSkipsZeroHeightCells	flexbox/cell_test.go:161	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_column_skips_zero_height_cells
+flexbox	TestCellWrapsWithoutLosingContent	flexbox/cell_test.go:191	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_wraps_without_losing_content
+flexbox	TestLipglossKeepsFittedContent	flexbox/cell_test.go:215	FlexBox public layout and content behavior	layout_access::composing_wrapped_unicode_is_idempotent
+flexbox	TestStyledContentInAPlainCellStaysInTheCell	flexbox/cell_test.go:243	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_styled_content_in_aplain_cell_stays_in_the_cell
+flexbox	TestContentLeftOpenTakesNoExtraLine	flexbox/cell_test.go:258	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_content_left_open_takes_no_extra_line
+flexbox	Column	flexbox/column.go:12	Column (Row in horizontal grid)	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Column.AddCells	flexbox/column.go:36	Row::push / Row::cell	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Column.SetFixedWidth	flexbox/column.go:43	Column::fixed / fixed_size	layout_sources::test_bounds_in_ahorizontal_flex_box
+flexbox	Column.CellsLen	flexbox/column.go:49	Row::cells.len()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Column.GetCell	flexbox/column.go:54	Row::cells.get()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Column.GetCellCopy	flexbox/column.go:63	Row::cells.get().cloned()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Column.GetCellWithID	flexbox/column.go:72	Row::by_id	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Column.UpdateCellWithIndex	flexbox/column.go:78	Row::replace_cell	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Column.SetStyle	flexbox/column.go:89	Column::decoration	layout_sources::test_horizontal_style_passing
+flexbox	Column.StylePassing	flexbox/column.go:96	BoxStyle::pass_style	layout_sources::test_horizontal_style_passing
+flexbox	Column.UseStyle	flexbox/column.go:102	BoxStyle::pass_style	layout_sources::test_horizontal_style_passing
+flexbox	Column.GetWidth	flexbox/column.go:107	TrackBounds::allocated.width	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	Column.GetHeight	flexbox/column.go:112	TrackBounds::allocated.height	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	Column.GetBounds	flexbox/column.go:118	TrackBounds::outer	layout_sources::test_bounds_in_ahorizontal_flex_box
+flexbox	TestDistribute	flexbox/distribute_test.go:8	FlexBox public layout and content behavior	layout::tracks_apply_minima_and_largest_ratio_remainders
+flexbox	TestDistributeIsRepeatable	flexbox/distribute_test.go:51	FlexBox public layout and content behavior	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	TestScale	flexbox/distribute_test.go:60	FlexBox public layout and content behavior	layout_access::precalculation_exposes_tracks_without_invoking_content
+flexbox	Example	flexbox/example_test.go:15	FlexBox::render, geometry and GridGeometry::hit	layout_sources::example
+flexbox	ExampleNewCell	flexbox/example_test.go:38	FlexBox::render, geometry and GridGeometry::hit	layout_sources::example_new_cell
+flexbox	ExampleCell_SetContentGenerator	flexbox/example_test.go:61	FlexBox::render, geometry and GridGeometry::hit	layout_sources::example_cell_set_content_generator
+flexbox	ExampleCell_SetContentGenerator_nested	flexbox/example_test.go:86	FlexBox::render, geometry and GridGeometry::hit	layout_sources::example_cell_set_content_generator_nested
+flexbox	ExampleFlexBox_SetRowAlign	flexbox/example_test.go:111	FlexBox::render, geometry and GridGeometry::hit	layout_sources::example_flex_box_set_row_align
+flexbox	ExampleRow_UseStyle	flexbox/example_test.go:129	FlexBox::render, geometry and GridGeometry::hit	layout_sources::example_row_use_style
+flexbox	ExampleHorizontalFlexBox	flexbox/example_test.go:146	FlexBox::render, geometry and GridGeometry::hit	layout_sources::example_horizontal_flex_box
+flexbox	ExampleFlexBox_ForceRecalculate	flexbox/example_test.go:169	FlexBox public layout and content behavior	layout_access::precalculation_exposes_tracks_without_invoking_content
+flexbox	ExampleFlexBox_CellAt	flexbox/example_test.go:193	FlexBox::render, geometry and GridGeometry::hit	layout_sources::example_flex_box_cell_at
+flexbox	FlexBox	flexbox/flexbox.go:13	FlexBox	layout_sources::test_cell_render_fits_content
+flexbox	New	flexbox/flexbox.go:36	FlexBox::for_area	layout_sources::test_flex_box_renders_exactly_its_size
+flexbox	FlexBox.SetStyle	flexbox/flexbox.go:48	FlexBox::decoration	layout_sources::test_style_passing
+flexbox	FlexBox.StylePassing	flexbox/flexbox.go:55	BoxStyle::pass_style	layout_sources::test_style_passing
+flexbox	FlexBox.UseStyle	flexbox/flexbox.go:61	BoxStyle::text and pass_style	layout_sources::example_row_use_style
+flexbox	FlexBox.SetRowAlign	flexbox/flexbox.go:68	FlexBox::track_alignment / track_fraction	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	FlexBox.NewRow	flexbox/flexbox.go:74	Row::new	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	FlexBox.AddRows	flexbox/flexbox.go:79	FlexBox::push / track	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	FlexBox.SetRows	flexbox/flexbox.go:86	FlexBox::tracks assignment	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	FlexBox.RowsLen	flexbox/flexbox.go:92	FlexBox::tracks.len()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	FlexBox.GetRow	flexbox/flexbox.go:97	FlexBox::tracks.get()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	FlexBox.GetRowCopy	flexbox/flexbox.go:106	FlexBox::tracks.get().cloned()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	FlexBox.GetRowCellCopy	flexbox/flexbox.go:116	Row::cells.get().cloned()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	FlexBox.UpdateRow	flexbox/flexbox.go:125	FlexBox::tracks.get_mut()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	FlexBox.LockRowHeight	flexbox/flexbox.go:134	FlexBox::fixed_track_size	layout_sources::test_setters_apply_on_the_next_render
+flexbox	FlexBox.SetHeight	flexbox/flexbox.go:140	FlexBox::area.height / supplied Rect	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	FlexBox.SetWidth	flexbox/flexbox.go:146	FlexBox::area.width / supplied Rect	layout_sources::test_set_width_alone_keeps_the_frame
+flexbox	FlexBox.GetHeight	flexbox/flexbox.go:152	FlexBox::area.height	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	FlexBox.GetWidth	flexbox/flexbox.go:157	FlexBox::area.width	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	FlexBox.Render	flexbox/flexbox.go:165	FlexBox::render / render_ansi	layout_sources::test_cell_render_fits_content,layout_access::terminal_links_and_underlines_scope_to_cells_and_containers
+flexbox	FlexBox.ForceRecalculate	flexbox/flexbox.go:205	FlexBox::geometry	layout_access::precalculation_exposes_tracks_without_invoking_content
+flexbox	FlexBox.CellAt	flexbox/flexbox.go:224	FlexBox::cell_at	layout::go_layout_and_hits_through_resize_and_mutation
+flexbox	TestFlexBoxRendersExactlyItsSize	flexbox/flexbox_test.go:37	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_flex_box_renders_exactly_its_size
+flexbox	TestBoxPaddingShrinksTheRows	flexbox/flexbox_test.go:71	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_box_padding_shrinks_the_rows
+flexbox	TestRowPaddingShrinksTheCells	flexbox/flexbox_test.go:81	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_row_padding_shrinks_the_cells
+flexbox	TestEmptyGridsRender	flexbox/flexbox_test.go:91	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_empty_grids_render
+flexbox	TestRowsWithoutLinesTakeNoRoom	flexbox/flexbox_test.go:113	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_rows_without_lines_take_no_room
+flexbox	TestSettersApplyOnTheNextRender	flexbox/flexbox_test.go:127	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_setters_apply_on_the_next_render
+flexbox	TestSetWidthAloneKeepsTheFrame	flexbox/flexbox_test.go:177	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_set_width_alone_keeps_the_frame
+flexbox	TestStylePassing	flexbox/flexbox_test.go:191	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_style_passing
+flexbox	TestHorizontalStylePassing	flexbox/flexbox_test.go:230	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_horizontal_style_passing
+flexbox	TestCellSizesAcrossARow	flexbox/flexbox_test.go:244	FlexBox public layout and content behavior	layout_access::precalculation_exposes_tracks_without_invoking_content
+flexbox	TestContentGeneratorGetsTheContentArea	flexbox/flexbox_test.go:275	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_content_generator_gets_the_content_area,layout_access::live_generator_receives_its_actual_bounds_and_resize
+flexbox	TestRenderFollowsGeneratorContent	flexbox/flexbox_test.go:316	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_render_follows_generator_content,layout_access::live_generator_receives_its_actual_bounds_and_resize
+flexbox	TestCopiesLeaveTheGridAlone	flexbox/flexbox_test.go:328	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_copies_leave_the_grid_alone,layout_access::copy_replace_ids_and_optional_tracks
+flexbox	TestCellIDs	flexbox/flexbox_test.go:369	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_ids,layout_access::copy_replace_ids_and_optional_tracks
+flexbox	TestNewCellWithStyle	flexbox/flexbox_test.go:394	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_new_cell_with_style,layout_sources::test_cell_render_fits_content
+flexbox	TestDeprecatedSetMinHeigth	flexbox/flexbox_test.go:402	FlexBox public layout and content behavior	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	TestFramedRowWithoutRoomKeepsItsWidth	flexbox/flexbox_test.go:414	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_framed_row_without_room_keeps_its_width
+flexbox	TestMinimumsHoldWhenFixedSizesTakeEverything	flexbox/flexbox_test.go:432	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_minimums_hold_when_fixed_sizes_take_everything
+flexbox	TestNilElementsAreLeftOut	flexbox/flexbox_test.go:444	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_nil_elements_are_left_out,layout_access::copy_replace_ids_and_optional_tracks
+flexbox	TestSetRowsKeepsItsOwnList	flexbox/flexbox_test.go:470	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_set_rows_keeps_its_own_list,layout_access::copy_replace_ids_and_optional_tracks
+flexbox	TestGeneratorReadsThePositionOfItsRender	flexbox/flexbox_test.go:485	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_generator_reads_the_position_of_its_render,layout_access::live_generator_receives_its_actual_bounds_and_resize
+flexbox	TestRowFrameWiderThanTheBoxIsCut	flexbox/flexbox_test.go:503	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_row_frame_wider_than_the_box_is_cut
+flexbox	TestCellInTwoRowsKeepsTheBoxItsSize	flexbox/flexbox_test.go:525	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_in_two_rows_keeps_the_box_its_size
+flexbox	HorizontalFlexBox	flexbox/horizontal_flexbox.go:13	FlexBox::horizontal	layout_sources::example_horizontal_flex_box
+flexbox	NewHorizontal	flexbox/horizontal_flexbox.go:37	FlexBox::horizontal	layout_sources::example_horizontal_flex_box
+flexbox	HorizontalFlexBox.SetColumnAlign	flexbox/horizontal_flexbox.go:49	FlexBox::track_alignment / track_fraction	layout_sources::test_horizontal_column_align
+flexbox	HorizontalFlexBox.SetStyle	flexbox/horizontal_flexbox.go:57	FlexBox::decoration	layout_sources::test_horizontal_style_passing
+flexbox	HorizontalFlexBox.StylePassing	flexbox/horizontal_flexbox.go:64	BoxStyle::pass_style	layout_sources::test_horizontal_style_passing
+flexbox	HorizontalFlexBox.UseStyle	flexbox/horizontal_flexbox.go:70	BoxStyle::pass_style	layout_sources::test_horizontal_style_passing
+flexbox	HorizontalFlexBox.NewColumn	flexbox/horizontal_flexbox.go:75	Column::new	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	HorizontalFlexBox.AddColumns	flexbox/horizontal_flexbox.go:80	FlexBox::push / track	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	HorizontalFlexBox.SetColumns	flexbox/horizontal_flexbox.go:87	FlexBox::tracks assignment	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	HorizontalFlexBox.ColumnsLen	flexbox/horizontal_flexbox.go:93	FlexBox::tracks.len()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	HorizontalFlexBox.GetColumn	flexbox/horizontal_flexbox.go:98	FlexBox::tracks.get()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	HorizontalFlexBox.GetColumnCopy	flexbox/horizontal_flexbox.go:107	FlexBox::tracks.get().cloned()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	HorizontalFlexBox.GetColumnCellCopy	flexbox/horizontal_flexbox.go:117	Column::cells.get().cloned()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	HorizontalFlexBox.UpdateColumn	flexbox/horizontal_flexbox.go:126	FlexBox::tracks.get_mut()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	HorizontalFlexBox.LockColumnWidth	flexbox/horizontal_flexbox.go:135	FlexBox::fixed_track_size	layout_sources::test_horizontal_column_align
+flexbox	HorizontalFlexBox.SetHeight	flexbox/horizontal_flexbox.go:141	FlexBox::area.height / supplied Rect	layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	HorizontalFlexBox.SetWidth	flexbox/horizontal_flexbox.go:147	FlexBox::area.width / supplied Rect	layout_sources::test_set_width_alone_keeps_the_frame
+flexbox	HorizontalFlexBox.GetHeight	flexbox/horizontal_flexbox.go:153	FlexBox::area.height	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	HorizontalFlexBox.GetWidth	flexbox/horizontal_flexbox.go:158	FlexBox::area.width	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	HorizontalFlexBox.Render	flexbox/horizontal_flexbox.go:166	FlexBox::render / render_ansi	layout_sources::test_cell_render_fits_content,layout_access::terminal_links_and_underlines_scope_to_cells_and_containers
+flexbox	HorizontalFlexBox.ForceRecalculate	flexbox/horizontal_flexbox.go:203	FlexBox::geometry	layout_access::precalculation_exposes_tracks_without_invoking_content
+flexbox	HorizontalFlexBox.CellAt	flexbox/horizontal_flexbox.go:222	FlexBox::cell_at	layout::go_layout_and_hits_through_resize_and_mutation
+flexbox	TestHorizontalColumnAlign	flexbox/horizontal_flexbox_test.go:12	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_horizontal_column_align
+flexbox	TestHorizontalClipsColumnsWiderThanBox	flexbox/horizontal_flexbox_test.go:32	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_horizontal_clips_columns_wider_than_box
+flexbox	TestColumnSizes	flexbox/horizontal_flexbox_test.go:50	FlexBox public layout and content behavior	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	TestCellSizesAlongAColumn	flexbox/horizontal_flexbox_test.go:89	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_cell_sizes_along_acolumn
+flexbox	TestColumnCutsCellsTallerThanItself	flexbox/horizontal_flexbox_test.go:106	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_column_cuts_cells_taller_than_itself
+flexbox	TestHorizontalGridAccess	flexbox/horizontal_flexbox_test.go:116	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_horizontal_grid_access,layout_access::copy_replace_ids_and_optional_tracks
+flexbox	TestFlexBoxRendersLikeLipglossComposition	flexbox/reference_test.go:195	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_flex_box_renders_like_lipgloss_composition
+flexbox	TestHorizontalFlexBoxRendersLikeLipglossComposition	flexbox/reference_test.go:238	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_horizontal_flex_box_renders_like_lipgloss_composition
+flexbox	Row	flexbox/row.go:11	Row	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Row.AddCells	flexbox/row.go:36	Row::push / Row::cell	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Row.SetFixedHeight	flexbox/row.go:43	Row::fixed / fixed_size	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_sources::test_setters_apply_on_the_next_render
+flexbox	Row.CellsLen	flexbox/row.go:49	Row::cells.len()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Row.GetCell	flexbox/row.go:54	Row::cells.get()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Row.GetCellCopy	flexbox/row.go:63	Row::cells.get().cloned()	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Row.GetCellWithID	flexbox/row.go:72	Row::by_id	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Row.UpdateCellWithIndex	flexbox/row.go:78	Row::replace_cell	layout_access::copy_replace_ids_and_optional_tracks
+flexbox	Row.SetStyle	flexbox/row.go:88	Row::decoration	layout_sources::test_style_passing
+flexbox	Row.StylePassing	flexbox/row.go:95	BoxStyle::pass_style	layout_sources::test_style_passing
+flexbox	Row.UseStyle	flexbox/row.go:101	BoxStyle::text and pass_style	layout_sources::example_row_use_style
+flexbox	Row.GetWidth	flexbox/row.go:106	TrackBounds::allocated.width	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	Row.GetHeight	flexbox/row.go:111	TrackBounds::allocated.height	layout_access::precalculation_exposes_tracks_without_invoking_content,layout_access::public_track_distribution_and_arbitrary_alignment
+flexbox	Row.GetBounds	flexbox/row.go:118	TrackBounds::outer	layout_sources::test_bounds_in_aflex_box
+flexbox	TestRowClipsFixedCellWiderThanBox	flexbox/row_test.go:12	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_row_clips_fixed_cell_wider_than_box
+flexbox	TestRowZeroWidthCellAddsNothing	flexbox/row_test.go:26	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_row_zero_width_cell_adds_nothing
+flexbox	TestRowNarrowerThanBoxIsAligned	flexbox/row_test.go:43	FlexBox::render, geometry and GridGeometry::hit	layout_sources::test_row_narrower_than_box_is_aligned
+flexbox	TestStyleFeaturesKeepSizeAndText	flexbox/style_test.go:13	FlexBox::render_ansi / TextEffects	layout_sources::test_style_features_keep_size_and_text
+flexbox	TestUnderlinedContainersKeepTheirCellsWhole	flexbox/style_test.go:62	FlexBox::render_ansi / TextEffects	layout_sources::test_underlined_containers_keep_their_cells_whole
+flexbox	TestHyperlinksStayInTheirElement	flexbox/style_test.go:105	FlexBox::render_ansi / TextEffects	layout_sources::test_hyperlinks_stay_in_their_element
+flexbox	TestLinkSequence	flexbox/style_test.go:146	FlexBox public layout and content behavior	layout_access::closed_and_incomplete_links_leave_following_cells_plain
+flexbox	TestIsolateLinks	flexbox/style_test.go:164	FlexBox public layout and content behavior	layout_access::terminal_links_and_underlines_scope_to_cells_and_containers
+flexbox	TestLinkedContentWrapsInsideItsCell	flexbox/style_test.go:197	FlexBox::render_ansi / TextEffects	layout_sources::test_linked_content_wraps_inside_its_cell
+flexbox	TestUnderlineRunsThroughStyledContent	flexbox/style_test.go:236	FlexBox::render_ansi / TextEffects	layout_sources::test_underline_runs_through_styled_content
+flexbox	TestLinesResumeAfterAnySequenceThatEndsThem	flexbox/style_test.go:285	FlexBox::render_ansi / TextEffects	layout_sources::test_lines_resume_after_any_sequence_that_ends_them
+flexbox	TestTwoLinksInOneCell	flexbox/style_test.go:329	FlexBox::render_ansi / TextEffects	layout_sources::test_two_links_in_one_cell
+flexbox	TestRelined	flexbox/style_test.go:339	FlexBox public layout and content behavior	layout_access::terminal_links_and_underlines_scope_to_cells_and_containers
+flexbox	TestRowLinkComesBackAfterACellLink	flexbox/style_test.go:361	FlexBox::render_ansi / TextEffects	layout_sources::test_row_link_comes_back_after_acell_link
+example	Over	example/about/about.go:21	Demo::draw (about overlay)	layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells,layout_demo_sources::gallery_about_and_cursor_at_small_sizes
+example	TestOverKeepsTheContentAroundTheBox	example/about/about_test.go:11	Demo::draw (about overlay)	layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells,layout_demo_sources::gallery_about_and_cursor_at_small_sizes
+example	TestOverCutsABoxLargerThanTheArea	example/about/about_test.go:28	Demo::draw (about overlay)	layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells,layout_demo_sources::gallery_about_and_cursor_at_small_sizes
+example	TestOverFillsTheAreaAndTakesAnySize	example/about/about_test.go:40	Demo::draw (about overlay)	layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells,layout_demo_sources::gallery_about_and_cursor_at_small_sizes
+example	main	example/demo-1-flex-box-simple/cmd/main.go:6	gallery --demo 1	gallery_pty::demo-1
+example	Model	example/demo-1-flex-box-simple/demo.go:38	Gallery::new (demo 1)	gallery::ratio
+example	New	example/demo-1-flex-box-simple/demo.go:61	Gallery::new (demo 1)	gallery::ratio
+example	Run	example/demo-1-flex-box-simple/demo.go:102	gallery --demo 1	gallery_pty::demo-1
+example	Model.Init	example/demo-1-flex-box-simple/demo.go:112	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-1-flex-box-simple/demo.go:115	Gallery::on_event (demo 1)	gallery::ratio
+example	Model.View	example/demo-1-flex-box-simple/demo.go:134	Gallery::render (demo 1)	gallery::ratio
+example	main	example/demo-10-flex-box-mixed-fixed/cmd/main.go:6	gallery --demo 10	gallery_pty::demo-10
+example	Model	example/demo-10-flex-box-mixed-fixed/demo.go:24	Gallery::new (demo 10)	gallery::mixed
+example	New	example/demo-10-flex-box-mixed-fixed/demo.go:66	Gallery::new (demo 10)	gallery::mixed
+example	Run	example/demo-10-flex-box-mixed-fixed/demo.go:75	gallery --demo 10	gallery_pty::demo-10
+example	Model.Init	example/demo-10-flex-box-mixed-fixed/demo.go:85	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-10-flex-box-mixed-fixed/demo.go:88	Gallery::on_event (demo 10)	gallery::mixed
+example	Model.View	example/demo-10-flex-box-mixed-fixed/demo.go:375	Gallery::render (demo 10)	gallery::mixed
+example	TestDynamicModeKeepsHeaderRow	example/demo-10-flex-box-mixed-fixed/demo_test.go:12	Gallery::on_event and render (demo 10)	layout_demo_sources::dynamic_header_persists
+example	main	example/demo-11-flex-box-cell-config/cmd/main.go:6	gallery --demo 11	gallery_pty::demo-11
+example	CellConfig	example/demo-11-flex-box-cell-config/demo.go:34	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	CellConfig.UseFixedWidth	example/demo-11-flex-box-cell-config/demo.go:35	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	CellConfig.UseFixedHeight	example/demo-11-flex-box-cell-config/demo.go:36	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	CellConfig.FixedWidth	example/demo-11-flex-box-cell-config/demo.go:37	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	CellConfig.FixedHeight	example/demo-11-flex-box-cell-config/demo.go:38	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	CellConfig.RatioX	example/demo-11-flex-box-cell-config/demo.go:39	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	CellConfig.RatioY	example/demo-11-flex-box-cell-config/demo.go:40	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	ConfigMode	example/demo-11-flex-box-cell-config/demo.go:44	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	ModeNormal	example/demo-11-flex-box-cell-config/demo.go:48	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	ModeConfiguring	example/demo-11-flex-box-cell-config/demo.go:49	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	ModeSettingValue	example/demo-11-flex-box-cell-config/demo.go:50	Editor::key, status and grid	layout_demo_sources::fixed_and_ratio_editor
+example	Model	example/demo-11-flex-box-cell-config/demo.go:54	Gallery::new (demo 11)	gallery::editor
+example	New	example/demo-11-flex-box-cell-config/demo.go:103	Gallery::new (demo 11)	gallery::editor
+example	Run	example/demo-11-flex-box-cell-config/demo.go:113	gallery --demo 11	gallery_pty::demo-11
+example	Model.Init	example/demo-11-flex-box-cell-config/demo.go:153	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-11-flex-box-cell-config/demo.go:156	Gallery::on_event (demo 11)	gallery::editor
+example	Model.View	example/demo-11-flex-box-cell-config/demo.go:497	Gallery::render (demo 11)	gallery::editor
+example	main	example/demo-12-flex-box-row-align/cmd/main.go:6	gallery --demo 12	gallery_pty::demo-12
+example	Model	example/demo-12-flex-box-row-align/demo.go:22	Gallery::new (demo 12)	gallery::aligned
+example	New	example/demo-12-flex-box-row-align/demo.go:58	Gallery::new (demo 12)	gallery::aligned
+example	Run	example/demo-12-flex-box-row-align/demo.go:66	gallery --demo 12	gallery_pty::demo-12
+example	Model.Init	example/demo-12-flex-box-row-align/demo.go:76	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-12-flex-box-row-align/demo.go:79	Gallery::on_event (demo 12)	gallery::aligned
+example	Model.View	example/demo-12-flex-box-row-align/demo.go:221	Gallery::render (demo 12)	gallery::aligned
+example	main	example/demo-13-flex-box-mouse/cmd/main.go:6	gallery --demo 13	gallery_pty::demo-13
+example	Model	example/demo-13-flex-box-mouse/demo.go:20	Gallery::new (demo 13)	gallery::mouse_cursor
+example	New	example/demo-13-flex-box-mouse/demo.go:48	Gallery::new (demo 13)	gallery::mouse_cursor
+example	Run	example/demo-13-flex-box-mouse/demo.go:90	gallery --demo 13	gallery_pty::demo-13
+example	Model.Init	example/demo-13-flex-box-mouse/demo.go:100	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-13-flex-box-mouse/demo.go:103	Gallery::on_event (demo 13)	gallery::mouse_cursor
+example	Model.View	example/demo-13-flex-box-mouse/demo.go:135	Gallery::render (demo 13)	gallery::mouse_cursor
+example	TestClickSelectsTheCellUnderThePointer	example/demo-13-flex-box-mouse/demo_test.go:13	Gallery::on_event and cursor	gallery::mouse_cursor,layout_demo_sources::gallery_about_and_cursor_at_small_sizes
+example	TestArrowsCycleTheSelection	example/demo-13-flex-box-mouse/demo_test.go:43	Gallery::on_event and render (demo 13)	layout_demo_sources::mouse_cursor_cycles_hides_and_shrinks
+example	TestNoCursorWithoutRoom	example/demo-13-flex-box-mouse/demo_test.go:65	Gallery::on_event and render (demo 13)	layout_demo_sources::mouse_cursor_cycles_hides_and_shrinks
+example	main	example/demo-2-flex-box-horizontal/cmd/main.go:6	gallery --demo 2	gallery_pty::demo-2
+example	Model	example/demo-2-flex-box-horizontal/demo.go:24	Gallery::new (demo 2)	gallery::horizontal
+example	New	example/demo-2-flex-box-horizontal/demo.go:46	Gallery::new (demo 2)	gallery::horizontal
+example	Run	example/demo-2-flex-box-horizontal/demo.go:71	gallery --demo 2	gallery_pty::demo-2
+example	Model.Init	example/demo-2-flex-box-horizontal/demo.go:81	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-2-flex-box-horizontal/demo.go:84	Gallery::on_event (demo 2)	gallery::horizontal
+example	Model.View	example/demo-2-flex-box-horizontal/demo.go:103	Gallery::render (demo 2)	gallery::horizontal
+example	main	example/demo-3-flex-box-with-table/cmd/main.go:6	gallery --demo 3	gallery_pty::demo-3
+example	Model	example/demo-3-flex-box-with-table/demo.go:35	Gallery::new (demo 3)	gallery::embedded_table
+example	New	example/demo-3-flex-box-with-table/demo.go:64	Gallery::new (demo 3)	gallery::embedded_table
+example	Run	example/demo-3-flex-box-with-table/demo.go:123	gallery --demo 3	gallery_pty::demo-3
+example	Model.Init	example/demo-3-flex-box-with-table/demo.go:133	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-3-flex-box-with-table/demo.go:136	Gallery::on_event (demo 3)	gallery::embedded_table
+example	Model.View	example/demo-3-flex-box-with-table/demo.go:189	Gallery::render (demo 3)	gallery::embedded_table
+example	TestClickLandsInTheNestedTable	example/demo-3-flex-box-with-table/demo_test.go:14	Gallery::on_event and render (demo 3)	layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells
+example	TestEnterCopiesTheValueIntoTheGrid	example/demo-3-flex-box-with-table/demo_test.go:53	Gallery::on_event and render (demo 3)	layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells
+example	main	example/demo-6-flex-box-nested-borders/cmd/main.go:6	gallery --demo 6	gallery_pty::demo-6
+example	Model	example/demo-6-flex-box-nested-borders/demo.go:40	Gallery::new (demo 6)	gallery::nested
+example	New	example/demo-6-flex-box-nested-borders/demo.go:65	Gallery::new (demo 6)	gallery::nested
+example	Run	example/demo-6-flex-box-nested-borders/demo.go:87	gallery --demo 6	gallery_pty::demo-6
+example	Model.Init	example/demo-6-flex-box-nested-borders/demo.go:136	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-6-flex-box-nested-borders/demo.go:139	Gallery::on_event (demo 6)	gallery::nested
+example	Model.View	example/demo-6-flex-box-nested-borders/demo.go:160	Gallery::render (demo 6)	gallery::nested
+example	main	example/demo-7-flex-box-simple-borders/cmd/main.go:6	gallery --demo 7	gallery_pty::demo-7
+example	Model	example/demo-7-flex-box-simple-borders/demo.go:24	Gallery::new (demo 7)	gallery::borders
+example	New	example/demo-7-flex-box-simple-borders/demo.go:75	Gallery::new (demo 7)	gallery::borders
+example	Run	example/demo-7-flex-box-simple-borders/demo.go:148	gallery --demo 7	gallery_pty::demo-7
+example	Model.Init	example/demo-7-flex-box-simple-borders/demo.go:158	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-7-flex-box-simple-borders/demo.go:161	Gallery::on_event (demo 7)	gallery::borders
+example	Model.View	example/demo-7-flex-box-simple-borders/demo.go:210	Gallery::render (demo 7)	gallery::borders
+example	TestBorderedShortCellsShowLabelOnly	example/demo-7-flex-box-simple-borders/demo_test.go:25	Gallery::on_event and render (demo 7)	layout_demo_sources::border_cycle_and_short_cells
+example	TestFilledCellsAllShowLabelAndRatio	example/demo-7-flex-box-simple-borders/demo_test.go:42	Gallery::on_event and render (demo 7)	layout_demo_sources::border_cycle_and_short_cells
+example	TestBorderCycleOrder	example/demo-7-flex-box-simple-borders/demo_test.go:51	Gallery::on_event and render (demo 7)	layout_demo_sources::border_cycle_and_short_cells
+example	main	example/demo-8-flex-box-fixed-rows/cmd/main.go:6	gallery --demo 8	gallery_pty::demo-8
+example	Model	example/demo-8-flex-box-fixed-rows/demo.go:15	Gallery::new (demo 8)	gallery::fixed_rows
+example	New	example/demo-8-flex-box-fixed-rows/demo.go:40	Gallery::new (demo 8)	gallery::fixed_rows
+example	Run	example/demo-8-flex-box-fixed-rows/demo.go:48	gallery --demo 8	gallery_pty::demo-8
+example	Model.Init	example/demo-8-flex-box-fixed-rows/demo.go:58	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-8-flex-box-fixed-rows/demo.go:61	Gallery::on_event (demo 8)	gallery::fixed_rows
+example	Model.View	example/demo-8-flex-box-fixed-rows/demo.go:181	Gallery::render (demo 8)	gallery::fixed_rows
+example	main	example/demo-9-flex-box-fixed-width/cmd/main.go:6	gallery --demo 9	gallery_pty::demo-9
+example	Model	example/demo-9-flex-box-fixed-width/demo.go:15	Gallery::new (demo 9)	gallery::fixed_width
+example	New	example/demo-9-flex-box-fixed-width/demo.go:41	Gallery::new (demo 9)	gallery::fixed_width
+example	Run	example/demo-9-flex-box-fixed-width/demo.go:49	gallery --demo 9	gallery_pty::demo-9
+example	Model.Init	example/demo-9-flex-box-fixed-width/demo.go:59	Gallery::init	layout_demo_sources::every_demo_initializes_without_commands_and_quits_from_its_live_view
+example	Model.Update	example/demo-9-flex-box-fixed-width/demo.go:62	Gallery::on_event (demo 9)	gallery::fixed_width
+example	Model.View	example/demo-9-flex-box-fixed-width/demo.go:197	Gallery::render (demo 9)	gallery::fixed_width
+example	main	example/demo-all/main.go:90	gallery	gallery_pty::demo
+example	TestSplashThenCycle	example/demo-all/main_test.go:33	Gallery splash, routing and content rectangles	gallery_pty::demo
+example	TestSplashQuit	example/demo-all/main_test.go:66	Gallery splash, routing and content rectangles	layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells
+example	TestEveryDemoFitsUnderHeader	example/demo-all/main_test.go:84	Gallery splash, routing and content rectangles	layout_demo_sources::gallery_about_and_cursor_at_small_sizes,layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells
+example	TestMouseAndCursorAccountForTheHeader	example/demo-all/main_test.go:131	Gallery splash, routing and content rectangles	layout_demo_sources::gallery_about_and_cursor_at_small_sizes
+example	TestClickSelectsATableRowUnderTheHeader	example/demo-all/main_test.go:165	Gallery content coordinate translation (embedded table in scope)	layout_demo_sources::gallery_input_offset_about_and_copy_to_surrounding_cells
+example	TestAboutBeforeTheFirstWindowSize	example/demo-all/main_test.go:192	Gallery splash, routing and content rectangles	layout_demo_sources::gallery_about_and_cursor_at_small_sizes
+example	CSV	example/sample/sample.go:10	Table::default (embedded people.csv)	gallery::embedded_table
+example	Update	example/tableinput/tableinput.go:27	Table::key, click, sort and paste	layout_demo_sources::filter_paste_backspace_sort_and_scroll
+example	SortBy	example/tableinput/tableinput.go:83	Table::key, click, sort and paste	layout_demo_sources::filter_paste_backspace_sort_and_scroll
+example	TestKeysMoveSortAndFilter	example/tableinput/tableinput_test.go:31	Table::key, click, sort and paste	layout_demo_sources::filter_paste_backspace_sort_and_scroll
+example	TestMouseSelectsSortsAndScrolls	example/tableinput/tableinput_test.go:84	Table::key, click, sort and paste	layout_demo_sources::filter_paste_backspace_sort_and_scroll
+example	TestPasteExtendsTheFilter	example/tableinput/tableinput_test.go:127	Table::key, click, sort and paste	layout_demo_sources::filter_paste_backspace_sort_and_scroll
+example	TestBackspaceRemovesACharacter	example/tableinput/tableinput_test.go:146	Table::key, click, sort and paste	layout_demo_sources::filter_paste_backspace_sort_and_scroll
