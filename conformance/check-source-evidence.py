@@ -20,6 +20,8 @@ def rows(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pending", action="store_true", help="list framework rows awaiting review")
+    parser.add_argument("--require-complete", action="store_true",
+                        help="fail if any framework inventory row lacks passing evidence")
     args = parser.parse_args()
     inventory = {(r["package"], r["symbol"], r["source"])
                  for r in rows(DIRECTORY / "fixtures/framework-inventory.tsv")}
@@ -44,7 +46,7 @@ def main():
     if args.pending:
         for key in pending:
             print("\t".join(key))
-    return 0
+    return int(args.require_complete and bool(pending))
 
 
 if __name__ == "__main__":
