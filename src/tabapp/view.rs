@@ -144,7 +144,7 @@ impl<S, M: Clone> TabApp<S, M> {
                 })
                 .collect::<Vec<_>>()
         };
-        let style = |selected, focused| {
+        let style = |selected: bool, focused: bool| {
             if !selected {
                 &theme.tab_inactive
             } else if focused {
