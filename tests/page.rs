@@ -67,3 +67,46 @@ fn content_arguments_and_page_appearance() {
     page.content.unwrap()(&mut grid, &42, 3, 2);
     assert_eq!(grid.tracks.len(), 1);
 }
+
+#[test]
+fn key_name_normalization_preserves_nonspace_names() {
+    for (input, expected) in [
+        (" ", "space"),
+        ("space", "space"),
+        ("s", "s"),
+        ("", ""),
+        ("shift+tab", "shift+tab"),
+        ("  ", "  "),
+    ] {
+        assert_eq!(tuiframework::page::normalize_key(input), expected);
+    }
+}
+
+#[test]
+fn orders_example_builds_content_and_labels() {
+    use tuiframework::{
+        layout::Cell,
+        ratatui::{buffer::Buffer, layout::Rect},
+    };
+
+    let mut orders: Page = Page::new("Orders");
+    orders
+        .set_content(|box_, _, _, _| {
+            box_.push(Row::new().cell(Cell::new(1, 1).text("3 open orders")));
+        })
+        .bind_key("r", "Refresh", ())
+        .bind_key("up", "", ())
+        .add_footer_item("↑/↓", "Select");
+    assert_eq!(orders.name, "Orders");
+    assert!(orders.has_key("r") && !orders.has_key("x"));
+    assert_eq!(orders.bindings["r"].label, "Refresh");
+    assert_eq!(orders.footer["↑/↓"], "Select");
+
+    let mut layout = FlexBox::new();
+    orders.content.unwrap()(&mut layout, &(), 0, 0);
+    let viewport = Rect::new(0, 0, 20, 1);
+    let mut buffer = Buffer::empty(viewport);
+    layout.render(viewport, &mut buffer);
+    let text: String = buffer.content.iter().map(|cell| cell.symbol()).collect();
+    assert_eq!(text.trim_end(), "3 open orders");
+}
