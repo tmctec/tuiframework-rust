@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Replay pinned reference rows and list the Rust tests that compare each row."""
+import argparse
 import csv
+import difflib
 import io
 import json
 import os
@@ -16,6 +18,9 @@ def canonical(row):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare the result with fixture-report.tsv")
+    args = parser.parse_args()
     command = ["cargo", "test", "--locked", "--offline", "--tests", "--example",
                "example-demo", "--", "--nocapture", "--test-threads=1"]
     result = subprocess.run(command, cwd=ROOT, env=dict(os.environ, ALBIREO_REPORT="1"),
@@ -45,7 +50,14 @@ def main():
     if missing:
         sys.stderr.write("No completed Rust comparison for " + ", ".join(missing) + "\n")
         return 1
-    sys.stdout.write(table.getvalue())
+    if args.check:
+        saved = (ROOT / "conformance/fixture-report.tsv").read_text().splitlines(keepends=True)
+        actual = table.getvalue().splitlines(keepends=True)
+        if saved != actual:
+            sys.stderr.writelines(difflib.unified_diff(saved, actual, "fixture-report.tsv", "observed"))
+            return 1
+    else:
+        sys.stdout.write(table.getvalue())
     return 0
 
 

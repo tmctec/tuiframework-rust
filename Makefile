@@ -5,7 +5,7 @@ FRAMEWORK ?= ../tuiframework
 STICKERS ?= ../../x85446/stickers
 FLEX_DEMOS := 1 2 3 6 7 8 9 10 11 12 13
 DEMO_TARGETS := $(addprefix demo-,$(FLEX_DEMOS))
-.PHONY: all help prereqs build run demo $(DEMO_TARGETS) test lint fmt-check conformance reference reference-check test-terminal quickstart showcase docs docs-run
+.PHONY: all help prereqs build run demo $(DEMO_TARGETS) test lint fmt-check conformance parity-report-check reference reference-check test-terminal quickstart showcase docs docs-run
 
 ##@ Build
 all: build docs ## Build the library, examples and Rust API documentation
@@ -35,6 +35,8 @@ fmt-check: ## Check Rust formatting
 	$(CARGO) fmt --all -- --check
 conformance: ## Run Rust conformance tests using local fixtures offline
 	$(CARGO) test --locked --offline --test conformance --test gallery --test layout --test layout_page --test presentation --example example-demo
+parity-report-check: ## Verify the published per-fixture Rust evidence offline
+	$(PYTHON) conformance/report.py --check
 reference: ## Regenerate reference fixtures using Go and the pinned local repositories
 	$(PYTHON) conformance/regenerate.py --framework "$(FRAMEWORK)" --stickers "$(STICKERS)"
 reference-check: ## Compare regenerated Go fixtures with the committed reference data
