@@ -50,3 +50,20 @@ python3 conformance/compare.py conformance/fixtures/demos.json /path/to/rust-dem
 ```
 
 Omit `--check` to write reference fixtures. The isolated consumer proof uses offline Cargo and a build/runtime PATH containing only Rust and native build tools. It also challenges the comparator with a wrong state value and a wrong frame cell.
+
+## Run the Go example counterparts in Rust
+
+Use the following Rust entry points for the executable examples in the pinned Go packages. Run `make test` for the integration tests and `make showcase` for the interactive settings examples.
+
+| Go example | Rust counterpart |
+| --- | --- |
+| `page.ExampleNew` | Bind a key and build page content in [page_bindings_and_modal_builders](../tests/presentation.rs). |
+| `styles.ExampleNewTheme` | Derive palette colors in [derived_colors_overrides_and_contrast_errors](../tests/presentation.rs). |
+| `styles.ExampleThemeByName` | Find built-in themes in [all_palettes_match_the_live_registry](../tests/presentation.rs). |
+| `overlays.ExampleNotification` | Create a warning in [modal_and_notification_match_go_over_wide_text_on_resize](../tests/presentation.rs). |
+| `overlays.ExampleOverlay_CalculateDimensions`, `ExampleOverlay_Validate`, `ExampleCalculatePosition` | Size, validate and position an overlay in [positioning_sizing_and_fake_clock_stack](../tests/presentation.rs). |
+| `overlays.ExampleNotificationSettings` | Select defaults in [process_defaults_reach_new_and_restyled_notifications](../tests/presentation.rs). |
+| `overlays.ExampleCanvas` | Draw overlapping layers in [canvas_styles_links_cluster_boundaries_and_replacement](../tests/presentation.rs). |
+| `tabapp.Example`, `ExampleTabApp_SetCustomMessageHandler` | Build a nested catalog and dispatch a custom message in the [application setup](../examples/example-demo/main.rs). |
+| `tabapp.ExampleTabApp_Update` | Replay Tab and Escape and inspect application state in [framework_trace](../tests/conformance.rs). |
+| `tabapp.ExampleTabApp_SetNavBarMode`, `ExampleTabApp_SetHeaderFrame` | Apply navigation modes and frame selections in the [settings editor](../examples/example-demo/settings.rs). |
