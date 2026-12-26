@@ -629,3 +629,68 @@ fn process_defaults_reach_new_and_restyled_notifications() {
     assert_eq!(notice.content(), "> help");
     *notification_config().write().unwrap() = saved;
 }
+
+#[test]
+fn named_theme_and_palette_registries() {
+    let expected: Vec<Value> =
+        serde_json::from_str(include_str!("../conformance/fixtures/palettes.json")).unwrap();
+    assert_eq!(all_palettes().len(), expected.len());
+    assert_eq!(all_themes().len(), expected.len());
+    let mut names = std::collections::BTreeSet::new();
+    let pairs = [
+        ("DraculaLight", "Dracula"),
+        ("CatLatte", "CatMocha"),
+        ("TokyoDay", "TokyoNight"),
+        ("RosePineDawn", "RosePine"),
+        ("GruvboxLight", "Gruvbox"),
+    ];
+    for ((want, palette), theme) in expected.iter().zip(all_palettes()).zip(all_themes()) {
+        let name = want["Name"].as_str().unwrap();
+        assert!(names.insert(name));
+        assert_eq!(palette.name, name);
+        assert_eq!(theme.name(), name);
+        assert_eq!(theme.name(), theme.palette.name);
+        assert!(std::ptr::eq(theme, theme_by_name(name).unwrap()));
+        assert!(std::ptr::eq(palette, palette_by_name(name).unwrap()));
+        assert_ne!(theme.palette.primary, Color::Reset);
+        assert_eq!(
+            theme.is_dark(),
+            !pairs.iter().any(|(light, _)| *light == name)
+        );
+        let paired = pairs.iter().find_map(|(light, dark)| {
+            if *light == name {
+                Some(*dark)
+            } else if *dark == name {
+                Some(*light)
+            } else {
+                None
+            }
+        });
+        assert_eq!(counterpart(theme).map(Theme::name), paired);
+    }
+    for name in ["", "unknown", "nord"] {
+        assert!(theme_by_name(name).is_none() && palette_by_name(name).is_none());
+    }
+}
+
+#[test]
+fn custom_theme_resolves_hero_and_glow_without_mutating_its_source() {
+    let original = palette_by_name("Dracula").unwrap();
+    let mut palette = original.clone();
+    palette.name = "Mine".into();
+    palette.primary = Color::Reset;
+    palette.hero = Color::Blue;
+    palette.key_press_highlight = Color::Reset;
+    let theme = Theme::new(palette.clone());
+    assert_eq!(theme.name(), "Mine");
+    assert_eq!(theme.palette.primary, Color::Blue);
+    assert_eq!(palette.primary, Color::Reset);
+    assert_eq!(theme.key_glow_color(), palette.green_lt);
+    assert_eq!(theme.footer_glow.fg, Some(theme.key_glow_color()));
+    palette.key_press_highlight = rgb24(0xe00005);
+    let other = Theme::new(palette);
+    assert_eq!(other.key_glow_color(), rgb24(0xe00005));
+    assert_eq!(other.footer_glow.fg, Some(other.key_glow_color()));
+    assert_eq!(original.name, "Dracula");
+    assert!(counterpart(&other).is_none());
+}
