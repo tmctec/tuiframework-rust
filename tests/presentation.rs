@@ -260,6 +260,7 @@ fn all_palettes_match_the_live_registry() {
             assert_ne!(other.is_dark(), t.is_dark());
             assert_eq!(counterpart(other), Some(t));
         }
+        support::observation::record(want);
     }
     assert!(theme_by_name("dracula").is_none());
     assert!(palette_by_name("absent").is_none());
@@ -293,6 +294,7 @@ fn derived_colors_overrides_and_contrast_errors() {
         ] {
             assert_eq!(hex(c), st[k], "{k}");
         }
+        support::observation::record(s);
     }
     assert_eq!(contrast(Color::Black, Color::White), 21.);
     assert!(matches!(

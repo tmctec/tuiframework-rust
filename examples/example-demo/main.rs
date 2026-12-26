@@ -349,6 +349,10 @@ fn main() -> io::Result<()> {
     terminal::run(&mut Demo::new())
 }
 #[cfg(test)]
+#[path = "../../conformance/observation.rs"]
+mod observation;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use tuiframework::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
@@ -488,6 +492,7 @@ mod tests {
                 expected,
                 "{event}"
             );
+            observation::record(&expected);
         }
     }
 }

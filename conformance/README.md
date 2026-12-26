@@ -79,3 +79,9 @@ go test -run '^$' -bench 'Benchmark(ViewTopBar|ViewSideBar|ViewWithOverlays|KeyP
 ```
 
 The Rust render measurement includes allocating and filling a Ratatui buffer. The Go measurement includes constructing the rendered string. Both measurements exclude writing to a terminal.
+
+## Inspect fixture coverage
+
+The [fixture report](fixture-report.tsv) names the passing Rust test for each of the 217 pinned reference rows. The row number distinguishes repeated events and captures at different sizes. Frame tests compare Ratatui cells, the palette tests compare colors and attributes, and the showcase test compares application state after each input. The [source inventory](fixtures/framework-inventory.tsv) also includes Go behaviors beyond these fixtures.
+
+Run `python3 conformance/report.py` to reproduce the table offline. The reporter runs the Rust tests and checks each observed reference row against the input file. It exits with an error if a test fails or a fixture row has no completed comparison.

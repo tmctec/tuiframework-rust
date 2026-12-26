@@ -4,6 +4,9 @@ use ratatui::style::{Color, Modifier};
 use serde_json::Value;
 use unicode_width::UnicodeWidthStr;
 
+#[path = "../../conformance/observation.rs"]
+pub mod observation;
+
 pub fn assert_frame(case: &Value, actual: &Buffer) {
     let name = case["case"].as_str().unwrap();
     let width = case["width"].as_u64().unwrap() as u16;
@@ -13,7 +16,9 @@ pub fn assert_frame(case: &Value, actual: &Buffer) {
         (width, height),
         "{name}"
     );
-    for (y, row) in case["frame"].as_array().unwrap().iter().enumerate() {
+    let rows = case["frame"].as_array().unwrap();
+    assert_eq!(rows.len(), usize::from(height), "{name} frame height");
+    for (y, row) in rows.iter().enumerate() {
         let mut x = 0;
         let mut tail_cells = 0;
         for run in row.as_array().unwrap() {
@@ -43,6 +48,7 @@ pub fn assert_frame(case: &Value, actual: &Buffer) {
         }
         assert_eq!(x, width, "{name} row {y} width");
     }
+    observation::record(case);
 }
 
 fn parse_style(sgr: &str) -> (Color, Color, Modifier) {
