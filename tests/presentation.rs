@@ -247,6 +247,13 @@ fn all_palettes_match_the_live_registry() {
     assert_eq!(all_themes().len(), 22);
     for (want, t) in expected.iter().zip(all_themes()) {
         check_fields(&t.palette, want);
+        for (field, value) in want.as_object().unwrap() {
+            match field.as_str() {
+                "BorderBlend" => (),
+                "Border" | "ModalBorder" => assert!(!value["Top"].as_str().unwrap().is_empty()),
+                _ => assert!(!value.as_str().unwrap().is_empty(), "{} {field}", t.name()),
+            }
+        }
         assert!(std::ptr::eq(theme_by_name(t.name()).unwrap(), t));
         assert_eq!(
             palette_by_name(t.name()).unwrap().clone().resolved(),
