@@ -67,3 +67,15 @@ Use the following Rust entry points for the executable examples in the pinned Go
 | `tabapp.Example`, `ExampleTabApp_SetCustomMessageHandler` | Build a nested catalog and dispatch a custom message in the [application setup](../examples/example-demo/main.rs). |
 | `tabapp.ExampleTabApp_Update` | Replay Tab and Escape and inspect application state in [framework_trace](../tests/conformance.rs). |
 | `tabapp.ExampleTabApp_SetNavBarMode`, `ExampleTabApp_SetHeaderFrame` | Apply navigation modes and frame selections in the [settings editor](../examples/example-demo/settings.rs). |
+
+## Measure rendering and input handling
+
+Run `cargo bench --locked --offline --bench render` for 64 iterations per case with a 160 × 48 viewport. The command measures a top bar, a side bar, two modals plus a notification, and a Tab/Right key sequence. Each render case checks that identical application state produces the same final frame after 64 draws.
+
+The Go counterpart uses the same navigation tree, header, viewport, overlay configuration and iteration count. Run the following from the pinned framework checkout.
+
+```sh
+go test -run '^$' -bench 'Benchmark(ViewTopBar|ViewSideBar|ViewWithOverlays|KeyPress)$' -benchtime=64x -count=1 ./tabapp
+```
+
+The Rust render measurement includes allocating and filling a Ratatui buffer. The Go measurement includes constructing the rendered string. Both measurements exclude writing to a terminal.
