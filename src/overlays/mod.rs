@@ -88,6 +88,10 @@ pub enum Level {
     Error,
 }
 impl Level {
+    /// Convert a severity index, falling back to Info for unknown values.
+    pub fn from_index(index: isize) -> Self {
+        Self::ALL.get(index as usize).copied().unwrap_or_default()
+    }
     pub const ALL: [Self; 8] = [
         Self::Info,
         Self::Note,
@@ -124,6 +128,10 @@ impl Default for NotificationSettings {
     }
 }
 impl NotificationSettings {
+    pub fn set_exit_key(&mut self, key: &str) -> &mut Self {
+        self.exit_key = normalize_key(key).into();
+        self
+    }
     pub fn from_theme(theme: &Theme) -> Self {
         Self {
             position: Position::TopRight,

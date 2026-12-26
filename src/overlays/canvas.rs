@@ -6,7 +6,7 @@ use ratatui::{
 };
 use std::{fmt, fmt::Write};
 use unicode_segmentation::UnicodeSegmentation;
-use unicode_width::UnicodeWidthStr;
+use unicode_width::UnicodeWidthChar;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Paint {
@@ -34,12 +34,21 @@ impl Cell {
             },
         }
     }
+    fn set_ascii(&mut self, symbol: u8, bg: Color) {
+        self.symbol.clear();
+        self.symbol.push(char::from(symbol));
+        self.width = 1;
+        self.paint = Paint {
+            background: bg,
+            ..Default::default()
+        };
+    }
     pub fn has_background(&self) -> bool {
         self.paint.background != Color::Reset
     }
 }
 impl Paint {
-    pub(super) fn style(&self) -> Style {
+    pub(crate) fn style(&self) -> Style {
         let mut style = Style::new()
             .fg(self.foreground)
             .bg(self.background)
@@ -170,14 +179,40 @@ fn extended<'a>(codes: &mut impl Iterator<Item = &'a str>) -> Option<Color> {
 }
 /// Count display cells with the terminal's ambiguous-width preference.
 pub fn display_width(s: &str) -> usize {
-    match std::env::var("RUNEWIDTH_EASTASIAN").as_deref() {
-        Ok("1" | "true" | "TRUE" | "True" | "t" | "T") => s.width_cjk(),
-        _ => s.width(),
-    }
+    let east_asian = matches!(
+        std::env::var("RUNEWIDTH_EASTASIAN").as_deref(),
+        Ok("1" | "true" | "TRUE" | "True" | "t" | "T")
+    );
+    s.graphemes(true)
+        .map(|cluster| cluster_width(cluster, east_asian))
+        .sum()
 }
-pub(super) fn atoms(mut line: &str) -> Vec<Cell> {
-    let mut result: Vec<Cell> = Vec::new();
+fn cluster_width(cluster: &str, east_asian: bool) -> usize {
+    let mut chars = cluster.chars();
+    let Some(base) = chars.next() else { return 0 };
+    let next = chars.next();
+    if next == Some('\u{fe0f}') || matches!(base, '🇦'..='🇿') {
+        return 2;
+    }
+    if east_asian {
+        base.width_cjk()
+    } else {
+        base.width()
+    }
+    .unwrap_or(0)
+}
+pub(super) fn atoms(line: &str) -> Vec<Cell> {
+    atoms_with_paint(line, &mut Paint::default())
+}
+pub(crate) fn parse_ansi_lines(input: &str) -> Vec<Vec<Cell>> {
     let mut paint = Paint::default();
+    input
+        .split('\n')
+        .map(|line| atoms_with_paint(line, &mut paint))
+        .collect()
+}
+fn atoms_with_paint(mut line: &str, paint: &mut Paint) -> Vec<Cell> {
+    let mut result = Vec::<Cell>::new();
     while !line.is_empty() {
         if let Some(control) = line.strip_prefix('\x1b') {
             let bytes = control.as_bytes();
@@ -247,8 +282,13 @@ pub(super) fn atoms(mut line: &str) -> Vec<Cell> {
     result
 }
 fn fill(line: &str, row: &mut [Cell], bg: Color) {
-    let blank = Cell::blank(bg);
-    row.fill(blank);
+    if line.bytes().all(|byte| (32..=126).contains(&byte)) {
+        for (i, cell) in row.iter_mut().enumerate() {
+            cell.set_ascii(line.as_bytes().get(i).copied().unwrap_or(b' '), bg);
+        }
+        return;
+    }
+    row.fill(Cell::blank(bg));
     let mut x = 0;
     for mut c in atoms(line) {
         let w = usize::from(c.width);
@@ -273,6 +313,10 @@ pub fn parse_cells(line: &str, width: usize) -> Vec<Cell> {
     let mut row = vec![Cell::blank(Color::Reset); width];
     fill(line, &mut row, Color::Reset);
     row
+}
+/// Decode a terminal byte stream, replacing invalid UTF-8 with the replacement character.
+pub fn parse_cell_bytes(line: &[u8], width: usize) -> Vec<Cell> {
+    parse_cells(&String::from_utf8_lossy(line), width)
 }
 pub fn get_lines(text: &str) -> (Vec<&str>, usize) {
     let lines = text.split('\n').collect::<Vec<_>>();
@@ -300,7 +344,23 @@ fn color_sgr(key: u8, color: Color) -> Option<String> {
         }
     }
 }
-fn paint_sequence(out: &mut String, p: &Paint) {
+fn paint_sequence(out: &mut String, previous: &Paint, p: &Paint) {
+    let clears = !p.attributes.contains(previous.attributes)
+        || (previous.underline != 0 && p.underline == 0)
+        || [
+            (previous.foreground, p.foreground),
+            (previous.background, p.background),
+            (previous.underline_color, p.underline_color),
+        ]
+        .iter()
+        .any(|&(old, new)| old != Color::Reset && new == Color::Reset);
+    let plain = Paint::default();
+    let last = if clears {
+        out.push_str("\x1b[0m");
+        &plain
+    } else {
+        previous
+    };
     let mut codes = Vec::new();
     for (m, n) in [
         (Modifier::BOLD, 1),
@@ -311,53 +371,57 @@ fn paint_sequence(out: &mut String, p: &Paint) {
         (Modifier::HIDDEN, 8),
         (Modifier::CROSSED_OUT, 9),
     ] {
-        if p.attributes.contains(m) {
+        if !last.attributes.contains(m) && p.attributes.contains(m) {
             codes.push(n.to_string());
         }
     }
-    if p.underline > 0 {
-        codes.push(format!("4:{}", p.underline));
+    if p.underline != last.underline {
+        match p.underline {
+            1 => codes.push("4".into()),
+            2..=5 => codes.push(format!("4:{}", p.underline)),
+            _ => {}
+        }
     }
-    codes.extend(
-        [
-            (38, p.foreground),
-            (48, p.background),
-            (58, p.underline_color),
-        ]
-        .into_iter()
-        .filter_map(|(k, c)| color_sgr(k, c)),
-    );
+    for (key, old, new) in [
+        (38, last.foreground, p.foreground),
+        (48, last.background, p.background),
+        (58, last.underline_color, p.underline_color),
+    ] {
+        if old != new {
+            codes.extend(color_sgr(key, new));
+        }
+    }
     if !codes.is_empty() {
         let _ = write!(out, "\x1b[{}m", codes.join(";"));
     }
 }
-pub fn render_cells(row: &[Cell]) -> String {
-    let mut out = String::new();
-    let mut last = Paint::default();
+fn write_row(out: &mut String, row: &[Cell]) {
+    let default = Paint::default();
+    let mut last = &default;
     for c in row.iter().filter(|c| c.width != 0) {
-        if c.paint != last {
-            if last.hyperlink != c.paint.hyperlink {
-                if !last.hyperlink.is_empty() {
+        if &c.paint != last {
+            if c.paint.hyperlink != last.hyperlink {
+                if c.paint.hyperlink.is_empty() {
                     out.push_str("\x1b]8;;\x1b\\");
-                }
-                if !c.paint.hyperlink.is_empty() {
+                } else {
                     let _ = write!(out, "\x1b]8;{}\x1b\\", c.paint.hyperlink);
                 }
             }
-            if last != Paint::default() {
-                out.push_str("\x1b[0m");
-            }
-            paint_sequence(&mut out, &c.paint);
-            last.clone_from(&c.paint);
+            paint_sequence(out, last, &c.paint);
+            last = &c.paint;
         }
         out.push_str(&c.symbol);
     }
     if !last.hyperlink.is_empty() {
         out.push_str("\x1b]8;;\x1b\\");
     }
-    if last != Paint::default() {
+    if *last != default {
         out.push_str("\x1b[0m");
     }
+}
+pub fn render_cells(row: &[Cell]) -> String {
+    let mut out = String::with_capacity(row.len());
+    write_row(&mut out, row);
     out
 }
 pub fn fill_background(lines: &[impl AsRef<str>], width: usize, bg: Color) -> Vec<String> {
@@ -390,8 +454,10 @@ impl Canvas {
         self.width = width;
         self.height = height;
         self.cells
-            .resize(usize::from(width) * usize::from(height), Cell::blank(bg));
-        self.cells.fill(Cell::blank(bg));
+            .resize_with(usize::from(width) * usize::from(height), || Cell::blank(bg));
+        for cell in &mut self.cells {
+            cell.set_ascii(b' ', bg);
+        }
         self
     }
     pub fn draw(
@@ -428,6 +494,18 @@ impl Canvas {
         }
         self
     }
+    /// Encode the frame, allocating one output string for a plain viewport.
+    pub fn to_ansi(&self) -> String {
+        let mut output = String::with_capacity(self.cells.len() + usize::from(self.height));
+        for y in 0..usize::from(self.height) {
+            if y > 0 {
+                output.push('\n');
+            }
+            let stride = usize::from(self.width);
+            write_row(&mut output, &self.cells[y * stride..(y + 1) * stride]);
+        }
+        output
+    }
     pub fn render(&self, area: Rect, buffer: &mut Buffer) {
         for y in 0..self.height.min(area.height) {
             for x in 0..self.width.min(area.width) {
@@ -449,13 +527,6 @@ impl Canvas {
 }
 impl fmt::Display for Canvas {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for y in 0..usize::from(self.height) {
-            if y > 0 {
-                f.write_str("\n")?;
-            }
-            let stride = usize::from(self.width);
-            f.write_str(&render_cells(&self.cells[y * stride..(y + 1) * stride]))?;
-        }
-        Ok(())
+        f.write_str(&self.to_ansi())
     }
 }

@@ -1,6 +1,6 @@
 use super::{
     calculate_position,
-    canvas::{atoms, Cell},
+    canvas::{parse_ansi_lines, Cell},
     Overlay,
 };
 use crate::styles::{blend, Border};
@@ -18,10 +18,10 @@ fn columns(row: &[Cell]) -> u16 {
 }
 fn wrap(text: &str, width: u16) -> Vec<StyledRow> {
     let mut rows = Vec::new();
-    for line in text.split('\n') {
+    for line in parse_ansi_lines(text) {
         let mut row = Vec::new();
         let mut used = 0;
-        for cell in atoms(line) {
+        for cell in line {
             if width > 0 && used > 0 && used + cell.width > width {
                 if cell.symbol.trim().is_empty() {
                     rows.push(std::mem::take(&mut row));
@@ -148,6 +148,9 @@ impl<M> Overlay<M> {
                 crate::layout::FlexBox::for_area(Rect::new(0, 0, inner_width, grid_height));
             build(&mut grid);
             self.flexbox.replace(Some(grid));
+        }
+        if let Some(grid) = self.flexbox.borrow_mut().as_mut() {
+            grid.area = Rect::new(0, 0, inner_width, grid_height);
         }
         let grid = self.flexbox.borrow();
         let text = if grid.is_some() {
