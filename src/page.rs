@@ -31,6 +31,12 @@ pub struct Page<S = (), M = ()> {
     pub border_style: Option<Border>,
 }
 
+impl<S, M> Default for Page<S, M> {
+    fn default() -> Self {
+        Self::new("")
+    }
+}
+
 impl<S, M> Page<S, M> {
     pub fn new(name: impl Into<String>) -> Self {
         Self {
