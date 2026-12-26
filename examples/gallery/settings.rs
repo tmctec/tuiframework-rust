@@ -259,16 +259,26 @@ impl Editor {
                 let c = Cell::new(v[2], v[3])
                     .fixed_width(if fixed[0] { v[0] } else { 0 })
                     .fixed_height(if fixed[1] { v[1] } else { 0 });
-                row.push(decorated(c,i,b).generator(move|w,h|{
-                if menu{let text=if let Some(f)=field{format!("[{l}] SETTING\n\n{}:\n{input}_\n\n[ENTER] accept\n[0-9] type new value\n[ESC] cancel",["Fixed Width","Fixed Height","Width Ratio","Height Ratio"][f])}
-                    else{format!("[{l}] CONFIG\n\nWidth:  {}\nHeight: {}\n\n[w] toggle & set width\n[h] toggle & set height\n\n[ESC] to exit",formodes[0],formodes[1])};
-                    let fg=rgb24(if field.is_some(){0x00ff00}else{0xffffff});
-                    return centered(Text::styled(text,Style::new().fg(fg)),w,h).style(Style::new().bg(rgb24(0x1a1a1a)))
-                }
-                if hide{return Text::default()}
-                let d=if b==0{0}else{2};
-                centered(format!("[{l}]\nW:{}\nH:{}\nActual:{}x{}",modes[0],modes[1],w+d,h+d),w,h)
-            }));
+                let configured = decorated(c, i, b).generator(move |w, h| {
+                    if menu {
+                        let (text, foreground) = match field {
+                            Some(f) => {
+                                let label = ["Fixed Width", "Fixed Height", "Width Ratio", "Height Ratio"][f];
+                                (format!("[{l}] SETTING\n\n{label}:\n{input}_\n\n[ENTER] accept\n[0-9] type new value\n[ESC] cancel"),0x00ff00)
+                            }
+                            None => (
+                                format!("[{l}] CONFIG\n\nWidth:  {}\nHeight: {}\n\n[w] toggle & set width\n[h] toggle & set height\n\n[ESC] to exit", formodes[0], formodes[1]),
+                                0xffffff,
+                            ),
+                        };
+                        let text = Text::styled(text, Style::new().fg(rgb24(foreground)));
+                        return centered(text, w, h).style(Style::new().bg(rgb24(0x1a1a1a)));
+                    }
+                    if hide { return Text::default(); }
+                    let border_width = if b == 0 { 0 } else { 2 };
+                    centered(format!("[{l}]\nW:{}\nH:{}\nActual:{}x{}", modes[0], modes[1], w + border_width, h + border_width), w, h)
+                });
+                row.push(configured);
                 i += 1
             }
             grid.push(row)

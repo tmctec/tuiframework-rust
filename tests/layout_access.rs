@@ -87,6 +87,15 @@ fn live_generator_receives_its_actual_bounds_and_resize() {
     );
     let _ = canvas(&g, 0, 3);
     assert_eq!(calls.get(), 4);
+    let external = Rc::new(Counter::new("one"));
+    let value = external.clone();
+    let dynamic = FlexBox::new()
+        .track(Row::new().cell(Cell::new(1, 1).generator(move |_, _| Text::raw(value.get()))));
+    let previous = canvas(&dynamic, 5, 1);
+    external.set("two");
+    let changed = canvas(&dynamic, 5, 1);
+    assert_ne!(changed, previous);
+    assert_eq!(changed, canvas(&dynamic, 5, 1));
 }
 
 #[test]
