@@ -35,7 +35,8 @@ def main():
         target, name = row["rust_test"].split("::", 1)
         targets[target].add(name)
     for target, names in sorted(targets.items()):
-        command = ["cargo", "test", "--offline", "--locked", "--test", target,
+        selection = ["--lib"] if target == "lib" else ["--test", target]
+        command = ["cargo", "test", "--offline", "--locked", *selection,
                    "--", "--format", "pretty"]
         result = subprocess.run(command, cwd=ROOT, check=True, text=True, stdout=subprocess.PIPE)
         passed = set(re.findall(r"^test (\S+) \.\.\. ok$", result.stdout, re.MULTILINE))
