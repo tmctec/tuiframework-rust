@@ -135,6 +135,32 @@ impl<S> Model<S> {
         }
     }
 }
+/// Keyed application state for callers that store values of different types.
+pub type CustomValues = BTreeMap<String, Box<dyn std::any::Any>>;
+impl Model<CustomValues> {
+    pub fn set_custom<T: 'static>(&mut self, key: impl Into<String>, value: T) -> &mut Self {
+        self.custom.insert(key.into(), Box::new(value));
+        self
+    }
+    pub fn get_custom<T: 'static>(&self, key: &str) -> Option<&T> {
+        self.custom.get(key)?.downcast_ref::<T>()
+    }
+}
+impl Frame {
+    pub fn bordered(self) -> bool {
+        matches!(self, Self::Theme | Self::Single | Self::Double)
+    }
+}
+impl std::fmt::Display for Frame {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{self:?}")
+    }
+}
+impl std::fmt::Display for NavMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{self:?}")
+    }
+}
 #[derive(Clone, Debug)]
 pub enum Msg<M = ()> {
     NoOp,
@@ -198,6 +224,7 @@ pub enum Msg<M = ()> {
         height: i32,
         z: i32,
         exit_key: String,
+        border_color: Option<ratatui::style::Color>,
     },
     Title(String),
     ToggleTerminalColors,
@@ -214,7 +241,7 @@ pub enum Command {
     WakeAt(Duration),
 }
 pub type AppPage<S, M> = Page<Model<S>, Msg<M>>;
-type Handler<S, M> = Box<dyn FnMut(&mut Model<S>, &Msg<M>) -> Vec<Command>>;
+type Handler<S, M> = Box<dyn FnMut(&mut Model<S>, &Msg<M>) -> (bool, Vec<Command>)>;
 type Header<S> = Rc<dyn Fn(&mut FlexBox, &Model<S>)>;
 pub struct TabApp<S = (), M = ()> {
     pub model: Model<S>,
@@ -298,13 +325,30 @@ impl<S, M: Clone> TabApp<S, M> {
         );
         Ok(())
     }
-    pub fn unbind(&mut self, key: &str) {
+    pub fn unbind(&mut self, key: &str) -> &mut Self {
         self.bindings.remove(normalize_key(key));
+        self
     }
     pub fn reserved(key: &str) -> bool {
         matches!(key, "ctrl+c" | "ctrl+q")
     }
-    pub fn on_message(&mut self, f: impl FnMut(&mut Model<S>, &Msg<M>) -> Vec<Command> + 'static) {
+    pub fn set_border_blend(&mut self, colors: &[ratatui::style::Color]) {
+        self.model.theme.border_blend = if colors.len() > 1 {
+            colors.to_vec()
+        } else {
+            vec![]
+        };
+    }
+    pub fn on_message(
+        &mut self,
+        mut f: impl FnMut(&mut Model<S>, &Msg<M>) -> Vec<Command> + 'static,
+    ) {
+        self.on_message_result(move |model, msg| (true, f(model, msg)));
+    }
+    pub fn on_message_result(
+        &mut self,
+        f: impl FnMut(&mut Model<S>, &Msg<M>) -> (bool, Vec<Command>) + 'static,
+    ) {
         self.handler = Some(Box::new(f));
     }
     pub fn set_header(&mut self, f: impl Fn(&mut FlexBox, &Model<S>) + 'static) {
@@ -322,12 +366,23 @@ impl<S, M: Clone> TabApp<S, M> {
         self.sync_overlays();
         Ok(id)
     }
+    pub fn overlays(&self) -> &OverlayStack<Msg<M>> {
+        &self.overlays
+    }
+    pub fn set_navigation_keys(&mut self, forward: &str, reverse: &str) {
+        self.forward_key = normalize_key(forward).into();
+        self.reverse_key = normalize_key(reverse).into();
+    }
+    pub fn bring_to_front(&mut self, id: u64) {
+        self.overlays.bring_to_front(id)
+    }
     pub fn has_overlay_id(&self, id: u64) -> bool {
         self.overlays.get(id).is_some()
     }
-    pub fn hide_by_id(&mut self, id: u64) {
-        self.overlays.hide_by_id(id);
+    pub fn hide_by_id(&mut self, id: u64) -> bool {
+        let hidden = self.overlays.hide_by_id(id);
         self.sync_overlays();
+        hidden
     }
     fn sync_overlays(&mut self) {
         self.model.overlay_count = self.overlays.len();
@@ -337,6 +392,7 @@ impl<S, M: Clone> TabApp<S, M> {
     }
     fn apply_theme(&mut self, theme: &Theme) {
         self.model.theme = theme.clone();
+        self.model.content_background = Some(theme.palette.bg0);
         self.overlays.apply_theme(theme);
         crate::overlays::notification_config()
             .write()

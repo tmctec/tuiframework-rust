@@ -36,7 +36,28 @@ pub struct Breadcrumb {
     pub level: usize,
     pub path: Vec<usize>,
 }
+impl Breadcrumb {
+    pub fn section_index(&self) -> Option<usize> {
+        self.path.get(self.level).copied()
+    }
+    pub fn page_index(&self) -> Option<usize> {
+        self.path.last().copied()
+    }
+}
 impl<S, M: Clone> TabApp<S, M> {
+    pub fn has_content(&self) -> bool {
+        self.root.as_ref().is_some_and(|s| !s.is_empty())
+    }
+    pub fn has_sections(&self) -> bool {
+        self.root.as_ref().is_some_and(|s| !s.sections.is_empty())
+    }
+    pub fn pages(&self) -> &[AppPage<S, M>] {
+        self.section_at(self.page_level())
+            .map_or(&[], |s| s.pages.as_slice())
+    }
+    pub fn current_section_index(&self, level: usize) -> usize {
+        self.path.get(level).copied().unwrap_or(0)
+    }
     pub fn root(&self) -> Option<&Section<S, M>> {
         self.root.as_ref()
     }
@@ -125,6 +146,15 @@ impl<S, M: Clone> TabApp<S, M> {
         let s = self.section_at(level)?;
         s.pages.get(self.path[level].checked_sub(s.sections.len())?)
     }
+    pub fn page_mut(&mut self) -> Option<&mut AppPage<S, M>> {
+        let level = self.page_level();
+        let mut s = self.root.as_mut()?;
+        for i in self.path.iter().take(level) {
+            s = s.sections.get_mut(*i)?
+        }
+        s.pages
+            .get_mut(self.path[level].checked_sub(s.sections.len())?)
+    }
     fn sync_active(&mut self) {
         let level = self.page_level();
         self.model.active_page = self
@@ -184,7 +214,7 @@ impl<S, M: Clone> TabApp<S, M> {
         self.navigate(&path)
     }
     pub fn switch_section(&mut self, l: usize, i: usize) -> Result<(), String> {
-        if l + 1 >= self.depth() {
+        if l >= self.depth().saturating_sub(1) {
             return Err(format!(
                 "level {l} out of range for sections (the deepest section level is {})",
                 self.depth() as isize - 2
@@ -254,5 +284,25 @@ impl<S, M: Clone> TabApp<S, M> {
         } else {
             false
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn a_valid_path_replaces_a_stale_internal_path() {
+        let mut app = TabApp::<(), ()>::default();
+        let mut root = Section::new("root");
+        for label in ["a", "b"] {
+            let mut s = Section::new(label);
+            s.pages.push(Page::new(label));
+            root.sections.push(s);
+        }
+        app.set_root(Some(root)).unwrap();
+        app.path.clear();
+        app.navigate(&[1, 0]).unwrap();
+        assert_eq!(app.path(), [1, 0]);
+        assert_eq!(app.page().unwrap().name, "b");
     }
 }

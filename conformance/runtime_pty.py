@@ -39,7 +39,7 @@ def exercise(executable, fail):
                 read_until(master, out, b"size-47-16", start)
                 interaction(b"f" if fail else b"q", LEAVE_SCREEN)
                 for expected in [b"\x1b[?1004l", b"\x1b[?1002l", b"\x1b]110\x07", b"\x1b]111\x07",
-                                 b"\x1b]9;4;0;0\x07", b"\x1b[?25h"]:
+                                 b"\x1b]9;4;0\x07", b"\x1b[?25h"]:
                     read_until(master, out, expected)
                 if process.wait(timeout=5) or termios.tcgetattr(slave) != original:
                     raise AssertionError("terminal probe failed or left the terminal in raw mode")

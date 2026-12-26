@@ -192,27 +192,27 @@ presentation.json	4	presentation/notification	modal_and_notification_match_go_ov
 presentation.json	5	presentation/gradient	blended_border_matches_go_and_solid_override
 presentation.json	6	presentation/derived	derived_colors_overrides_and_contrast_errors
 presentation.json	7	presentation/derived	derived_colors_overrides_and_contrast_errors
-showcase.json	1	initial	tests::go_example_trace
-showcase.json	2	2	tests::go_example_trace
-showcase.json	3	right	tests::go_example_trace
-showcase.json	4	a	tests::go_example_trace
-showcase.json	5	3	tests::go_example_trace
-showcase.json	6	c	tests::go_example_trace
-showcase.json	7	4	tests::go_example_trace
-showcase.json	8	a	tests::go_example_trace
-showcase.json	9	b	tests::go_example_trace
-showcase.json	10	c	tests::go_example_trace
-showcase.json	11	f	tests::go_example_trace
-showcase.json	12	esc	tests::go_example_trace
-showcase.json	13	x	tests::go_example_trace
-showcase.json	14	clear	tests::go_example_trace
-showcase.json	15	5	tests::go_example_trace
-showcase.json	16	p	tests::go_example_trace
-showcase.json	17	settings	tests::go_example_trace
-showcase.json	18	down	tests::go_example_trace
-showcase.json	19	right	tests::go_example_trace
-showcase.json	20	r	tests::go_example_trace
-showcase.json	21	esc	tests::go_example_trace
-showcase.json	22	catalog	tests::go_example_trace
-showcase.json	23	down	tests::go_example_trace
-showcase.json	24	right	tests::go_example_trace
+showcase.json	1	initial	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	2	2	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	3	right	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	4	a	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	5	3	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	6	c	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	7	4	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	8	a	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	9	b	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	10	c	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	11	f	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	12	esc	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	13	x	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	14	clear	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	15	5	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	16	p	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	17	settings	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	18	down	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	19	right	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	20	r	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	21	esc	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	22	catalog	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	23	down	showcase::tests::go_example_trace, tests::go_example_trace
+showcase.json	24	right	showcase::tests::go_example_trace, tests::go_example_trace

@@ -204,9 +204,22 @@ impl<S, M: Clone> TabApp<S, M> {
         }
     }
     fn forward(&mut self, msg: &Msg<M>) -> Vec<Command> {
-        self.handler
-            .as_mut()
-            .map_or_else(Vec::new, |f| f(&mut self.model, msg))
+        self.handler.as_mut().map_or_else(Vec::new, |f| {
+            let (handled, cmds) = f(&mut self.model, msg);
+            if handled
+                || matches!(
+                    msg,
+                    Msg::Focus(_)
+                        | Msg::Background(_)
+                        | Msg::ColorProfile(_)
+                        | Msg::KeyDisambiguation(_)
+                )
+            {
+                cmds
+            } else {
+                vec![]
+            }
+        })
     }
     pub fn update(&mut self, msg: Msg<M>, now: Duration) -> Vec<Command> {
         use Msg::*;
@@ -372,9 +385,10 @@ impl<S, M: Clone> TabApp<S, M> {
                 height,
                 z,
                 exit_key,
+                border_color,
             } => {
                 if let Some(&id) = self.model.open_modals.get(&title) {
-                    self.hide_by_id(id)
+                    self.hide_by_id(id);
                 } else {
                     let mut ov = Overlay::modal();
                     ov.set_content(content)
@@ -382,6 +396,12 @@ impl<S, M: Clone> TabApp<S, M> {
                         .set_exit_key(&exit_key)
                         .set_blocking(false)
                         .set_z_index(z);
+                    if let Some(color) = border_color {
+                        ov.set_border_color(color);
+                    }
+                    if width == height && width > 0 {
+                        ov.set_size(width);
+                    }
                     if width > 0 {
                         ov.set_width_pct(width);
                     }

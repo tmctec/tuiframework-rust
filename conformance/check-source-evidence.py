@@ -34,6 +34,14 @@ def main():
         reviewed.add(key)
         target, name = row["rust_test"].split("::", 1)
         targets[target].add(name)
+    benchmarks = targets.pop("bench-render", set())
+    if benchmarks:
+        result = subprocess.run(["cargo", "bench", "--offline", "--locked", "--bench", "render"],
+                                cwd=ROOT, check=True, text=True, stdout=subprocess.PIPE)
+        measured = set(re.findall(r"^(.+): [1-9][0-9]* ns/op \([1-9][0-9]* iterations\)$",
+                                  result.stdout, re.MULTILINE))
+        if benchmarks - measured:
+            raise ValueError(f"missing measured benchmarks: {sorted(benchmarks - measured)}")
     for target, names in sorted(targets.items()):
         selection = ["--lib"] if target == "lib" else ["--test", target]
         command = ["cargo", "test", "--offline", "--locked", *selection,

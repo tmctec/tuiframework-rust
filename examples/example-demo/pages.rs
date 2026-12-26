@@ -19,10 +19,10 @@ fn help(p: &mut AppPage<State, Action>, guidance: &str) {
         "?",
         "Help",
         Msg::ShowModal {
-            title: format!("{} help", p.name),
+            title: "Help".into(),
             content: guidance.into(),
-            size: 75,
-            z: 40,
+            size: 55,
+            z: 100,
         },
     );
 }
@@ -133,7 +133,7 @@ pub(super) fn showcase() -> Section<State, Action> {
                 }
                 "Overlays"=>{row(g,"Overlays",1,theme.text_heading);row(g,help::OVERLAYS_KEYS,7,theme.content_style);
                     row(g,format!("{} overlays · open modals: {}",m.overlay_count,m.open_modals.keys().cloned().collect::<Vec<_>>().join(", ")),2,theme.muted_style)}
-                _=>{row(g,"Terminal",1,theme.text_heading);for (label,value) in [("Background",if !m.background_known{"not reported, dark assumed"}else if m.dark_background{"dark"}else{"light"}.into()),("Color profile",format!("{:?}",m.color_profile)),("Key chords",m.key_disambiguation.to_string()),("Window",if m.focused{"focused"}else{"not focused"}.into()),("Name and version",state.terminal.clone().unwrap_or_else(||"not reported".into())),("Window title",m.title.clone()),("Terminal colors",m.terminal_colors.to_string()),("Follow terminal",m.follows_background.to_string()),("Progress bar",if m.progress==Progress::None{"idle".into()}else{format!("{}%",m.progress_value)})]{
+                _=>{row(g,"Terminal",1,theme.text_heading);for (label,value) in [("Background",if !m.background_known{"not reported, dark assumed"}else if m.dark_background{"dark"}else{"light"}.into()),("Color profile",if m.color_profile==ColorProfile::Unknown{"not reported".into()}else{format!("{:?}",m.color_profile)}),("Key chords",if m.key_disambiguation{"yes: shift+enter and ctrl+h are keys of their own"}else{"no: bind a fallback beside shift+enter or ctrl+h"}.into()),("Window",if m.focused{"focused"}else{"not focused"}.into()),("Name and version",state.terminal.clone().unwrap_or_else(||"not reported".into())),("Window title",m.title.clone()),("Terminal colors",if m.terminal_colors{"on"}else{"off"}.into()),("Follow terminal",if m.follows_background{"on"}else{"off"}.into()),("Progress bar",if m.progress==Progress::None{"idle".into()}else{format!("{}%",m.progress_value)})]{
                     g.push(Row::new().fixed(1).cell(Cell::new(1,1).fixed_width(20).text(label).style(theme.muted_style)).cell(Cell::new(1,1).text(value).style(theme.content_style)));
                 }}
             }
@@ -147,11 +147,11 @@ pub(super) fn showcase() -> Section<State, Action> {
             ],
             "Custom Theme" => &[("c", "Cyberpunk", Action::Cyberpunk)],
             "Overlays" => &[
-                ("a", "", Action::Modal(0)),
-                ("b", "", Action::Modal(1)),
-                ("c", "", Action::Modal(2)),
+                ("a", "", Action::Modal('A')),
+                ("b", "", Action::Modal('B')),
+                ("c", "", Action::Modal('C')),
                 ("z", "Stack", Action::Stack),
-                ("f", "Front A", Action::Front),
+                ("f", "Front A", Action::Front('A')),
                 ("x", "Clear", Action::Clear),
             ],
             "Terminal" => &[

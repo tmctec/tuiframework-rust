@@ -1,24 +1,54 @@
 use super::*;
 type App = TabApp<State, Action>;
+pub(super) fn reset_messages(m: &Model<State>) -> Vec<Msg<Action>> {
+    let default_theme = &m.custom.themes[0];
+    [
+        (
+            m.theme.name() != default_theme.name(),
+            Msg::Theme(default_theme.clone()),
+        ),
+        (
+            m.nav_position != NavPosition::Top,
+            Msg::TogglePosition { left_width: 22 },
+        ),
+        (!m.nav_below_header, Msg::ToggleNavBelowHeader),
+        (
+            m.nav_mode != NavMode::Compact,
+            Msg::SetMode(NavMode::Compact),
+        ),
+        (!m.nav_auto_hide, Msg::ToggleAutoHide),
+        (
+            m.nav_timeout != Duration::from_secs(2),
+            Msg::SetNavTimeout(Duration::from_secs(2)),
+        ),
+        (
+            m.tab_timeout != Duration::from_secs(2),
+            Msg::SetTabTimeout(Duration::from_secs(2)),
+        ),
+        (m.header_height != 1, Msg::SetHeaderHeight(1)),
+        (
+            m.header_frame != Frame::None,
+            Msg::SetHeaderFrame(Frame::None),
+        ),
+        (m.nav_border, Msg::ToggleNavBorder),
+        (m.content_border, Msg::ToggleContentBorder),
+        (m.footer_height != 2, Msg::SetFooterHeight(2)),
+        (
+            m.footer_frame != Frame::None,
+            Msg::SetFooterFrame(Frame::None),
+        ),
+        (!m.key_glow, Msg::ToggleKeyGlow),
+        (!m.terminal_colors, Msg::ToggleTerminalColors),
+        (m.follows_background, Msg::Theme(default_theme.clone())),
+    ]
+    .into_iter()
+    .filter_map(|(changed, msg)| changed.then_some(msg))
+    .collect()
+}
 pub(super) fn defaults(app: &mut App, now: Duration) {
-    let m = &mut app.model;
-    m.header_height = 1;
-    m.footer_height = 2;
-    m.nav_height = 2;
-    m.header_frame = Frame::None;
-    m.footer_frame = Frame::None;
-    m.nav_below_header = true;
-    m.nav_auto_hide = true;
-    m.nav_timeout = Duration::from_secs(2);
-    m.tab_timeout = m.nav_timeout;
-    m.content_border = false;
-    m.nav_border = false;
-    m.key_glow = true;
-    m.terminal_colors = true;
-    app.side_width = 22;
-    app.set_position(NavPosition::Top);
-    app.set_mode(NavMode::Compact);
-    app.update(Msg::Theme(app.model.custom.themes[0].clone()), now);
+    for msg in reset_messages(&app.model) {
+        app.update(msg, now);
+    }
 }
 fn step<T: Copy + PartialEq>(all: &[T], value: T, d: i32) -> T {
     let pos = all.iter().position(|v| *v == value).unwrap_or(0) as i32;
@@ -79,22 +109,52 @@ pub(super) fn adjust(app: &mut App, d: i32, now: Duration) {
     };
     app.update(msg, now);
 }
+pub(super) fn row_window(current: usize, height: u16) -> (usize, usize) {
+    let count = usize::from(height).clamp(1, 16);
+    (current.saturating_sub(count / 2).min(16 - count), count)
+}
+fn height_label(h: u16) -> String {
+    match h {
+        0 => "Hidden".into(),
+        1 => "1 line".into(),
+        _ => format!("{h} lines"),
+    }
+}
+fn frame_label(f: Frame) -> String {
+    match f {
+        Frame::Single => "Single line".into(),
+        Frame::Double => "Double line".into(),
+        _ => format!("{f:?}"),
+    }
+}
 pub(super) fn values(m: &Model<State>) -> [String; 16] {
-    let on = |v| String::from(if v { "on" } else { "off" });
+    let on = |v| String::from(if v { "On" } else { "Off" });
     [
-        m.theme.name().into(),
+        format!(
+            "{} ({}/{})",
+            m.theme.name(),
+            m.custom.theme_index(&m.theme) + 1,
+            m.custom.themes.len()
+        ),
         format!("{:?}", m.nav_position),
-        if m.nav_below_header { "below" } else { "above" }.into(),
+        if m.nav_position == NavPosition::Left {
+            "Sidebar"
+        } else if m.nav_below_header {
+            "Below header"
+        } else {
+            "Above header"
+        }
+        .into(),
         format!("{:?}", m.nav_mode),
         on(m.nav_auto_hide),
-        format!("{:?}", m.nav_timeout),
-        format!("{:?}", m.tab_timeout),
-        m.header_height.to_string(),
-        format!("{:?}", m.header_frame),
+        format!("{:.1} s", m.nav_timeout.as_secs_f64()),
+        format!("{:.1} s", m.tab_timeout.as_secs_f64()),
+        height_label(m.header_height),
+        frame_label(m.header_frame),
         on(m.nav_border),
         on(m.content_border),
-        m.footer_height.to_string(),
-        format!("{:?}", m.footer_frame),
+        height_label(m.footer_height),
+        frame_label(m.footer_frame),
         on(m.key_glow),
         on(m.terminal_colors),
         on(m.follows_background),

@@ -56,9 +56,19 @@ pub fn key_name(key: KeyEvent) -> String {
         name.push_str("alt+")
     }
     if key.modifiers.contains(KeyModifiers::SHIFT)
-        && !matches!(key.code, KeyCode::Char(_) | KeyCode::BackTab)
+        && !matches!(key.code, KeyCode::BackTab)
+        && (!matches!(key.code, KeyCode::Char(_)) || key.modifiers != KeyModifiers::SHIFT)
     {
         name.push_str("shift+")
+    }
+    for (flag, label) in [
+        (KeyModifiers::META, "meta+"),
+        (KeyModifiers::HYPER, "hyper+"),
+        (KeyModifiers::SUPER, "super+"),
+    ] {
+        if key.modifiers.contains(flag) {
+            name.push_str(label)
+        }
     }
     let base = match key.code {
         KeyCode::BackTab => "shift+tab",
@@ -78,7 +88,13 @@ pub fn key_name(key: KeyEvent) -> String {
         KeyCode::Esc => "esc",
         KeyCode::Char(' ') => "space",
         KeyCode::Char(ch) => {
-            name.push(ch);
+            if key.modifiers == KeyModifiers::SHIFT {
+                name.extend(ch.to_uppercase())
+            } else if key.modifiers.contains(KeyModifiers::SHIFT) {
+                name.extend(ch.to_lowercase())
+            } else {
+                name.push(ch)
+            };
             return name;
         }
         KeyCode::F(f) => return format!("{name}f{f}"),
@@ -181,7 +197,7 @@ impl<W: Write> Session<W> {
     }
     pub fn apply(&mut self, s: Settings) -> io::Result<()> {
         let old = std::mem::replace(&mut self.settings, s.clone());
-        if s.title != old.title && !s.title.is_empty() {
+        if s.title != old.title {
             let title: String = s.title.chars().filter(|c| !c.is_control()).collect();
             write!(self.out, "\x1b]2;{title}\x07")?
         }
@@ -206,7 +222,11 @@ impl<W: Write> Session<W> {
         if old.progress != s.progress {
             let (state, value) = s.progress.unwrap_or((Progress::None, 0));
             let value = value.min(100);
-            write!(self.out, "\x1b]9;4;{};{value}\x07", state as u8)?
+            if state == Progress::None {
+                self.out.write_all(b"\x1b]9;4;0\x07")?
+            } else {
+                write!(self.out, "\x1b]9;4;{};{value}\x07", state as u8)?
+            }
         }
         self.out.flush()
     }
@@ -318,6 +338,123 @@ pub fn run(app: &mut impl Application) -> io::Result<()> {
             if commands(&cmds, session.writer())? {
                 break;
             }
+        }
+    }
+    session.close()
+}
+
+/// Build a terminal key event for a named chord such as `shift+enter`.
+pub fn key_press(name: &str) -> Option<KeyEvent> {
+    let name = crate::page::normalize_key(name);
+    let (mods, base) = if let Some(prefix) = name.strip_suffix('+') {
+        (prefix.trim_end_matches('+'), "+")
+    } else {
+        name.rsplit_once('+').unwrap_or(("", name))
+    };
+    let mut flags = KeyModifiers::empty();
+    for part in mods.split('+') {
+        flags |= match part {
+            "ctrl" => KeyModifiers::CONTROL,
+            "alt" => KeyModifiers::ALT,
+            "shift" => KeyModifiers::SHIFT,
+            "super" => KeyModifiers::SUPER,
+            "hyper" => KeyModifiers::HYPER,
+            "meta" => KeyModifiers::META,
+            _ => KeyModifiers::empty(),
+        }
+    }
+    let code = match base {
+        "space" => KeyCode::Char(' '),
+        "enter" => KeyCode::Enter,
+        "esc" => KeyCode::Esc,
+        "tab" => KeyCode::Tab,
+        "backspace" => KeyCode::Backspace,
+        "up" => KeyCode::Up,
+        "down" => KeyCode::Down,
+        "left" => KeyCode::Left,
+        "right" => KeyCode::Right,
+        "home" => KeyCode::Home,
+        "end" => KeyCode::End,
+        "pgup" => KeyCode::PageUp,
+        "pgdown" => KeyCode::PageDown,
+        "insert" => KeyCode::Insert,
+        "delete" => KeyCode::Delete,
+        f if f
+            .strip_prefix('f')
+            .is_some_and(|s| s.parse::<u8>().is_ok_and(|v| (1..=12).contains(&v))) =>
+        {
+            KeyCode::F(f[1..].parse().ok()?)
+        }
+        s if s.chars().count() == 1 => {
+            let c = s.chars().next()?;
+            if flags.is_empty() && c.is_uppercase() {
+                flags |= KeyModifiers::SHIFT
+            }
+            KeyCode::Char(c)
+        }
+        _ => return None,
+    };
+    Some(KeyEvent::new(code, flags))
+}
+
+/// Construct a key-dispatch message for either a terminal chord or extended text.
+pub fn key_message<M>(name: &str) -> Msg<M> {
+    Msg::Key(
+        key_press(name)
+            .map(key_name)
+            .unwrap_or_else(|| name.to_owned()),
+    )
+}
+
+/// Run an application with caller-supplied terminal events, elapsed times and output.
+/// The caller supplies the initial screen size and owns its terminal's raw mode.
+pub fn run_stream<W: Write>(
+    app: &mut impl Application,
+    out: W,
+    area: Rect,
+    events: impl IntoIterator<Item = (Duration, Event)>,
+    profile: ColorProfile,
+) -> io::Result<()> {
+    use ratatui::backend::Backend;
+    let mut session = Session::open(out)?;
+    let mut area = area;
+    let mut previous = Buffer::empty(area);
+    let mut events = events.into_iter();
+    let mut now = Duration::ZERO;
+    app.on_event(Event::Resize(area.width, area.height), now);
+    app.report_profile(profile, now);
+    if commands(&app.init(now), session.writer())? {
+        return session.close();
+    }
+    let mut reports = reports::Reports::default();
+    loop {
+        app.tick(now);
+        session.apply(app.settings())?;
+        let mut frame = Buffer::empty(area);
+        app.try_render(area, &mut frame)?;
+        let mut backend = CrosstermBackend::new(session.writer());
+        let updates = previous.diff(&frame);
+        backend.draw(updates.into_iter())?;
+        if let Some(pos) = app.cursor() {
+            backend.set_cursor_position(pos)?;
+            backend.show_cursor()?
+        } else {
+            backend.hide_cursor()?
+        }
+        Backend::flush(&mut backend)?;
+        previous = frame;
+        let Some((at, event)) = events.next() else {
+            break;
+        };
+        now = at;
+        if let Event::Resize(w, h) = &event {
+            area = Rect::new(0, 0, *w, *h);
+            previous = Buffer::empty(area);
+        }
+        if commands(&reports.expire(app, now), session.writer())?
+            || commands(&reports.dispatch(app, event, now), session.writer())?
+        {
+            break;
         }
     }
     session.close()

@@ -597,3 +597,621 @@ overlays	TestCanvasKeepsBlendedBorders	overlays/v2styles_test.go:150	Overlay::re
 overlays	TestParseCellsReadsEveryAttribute	overlays/v2styles_test.go:184	render_cells	overlay_parity::ansi_colors_attributes_links_and_sgr_transitions
 overlays	TestWriteCellsStyleTransitions	overlays/v2styles_test.go:221	render_cells	overlay_parity::ansi_colors_attributes_links_and_sgr_transitions
 overlays	TestNextUnitNeverStalls	overlays/v2styles_test.go:279	parse_cell_bytes	overlay_parity::malformed_terminal_bytes_consume_input
+tabapp	KeyPress	tabapp/keypress.go:44	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestKeyPressRoundTrips	tabapp/keypress_test.go:11	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestSpaceBarDispatchesSpaceBinding	tabapp/keys_v2_test.go:44	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestSpaceWrittenAsBlankIsSpace	tabapp/keys_v2_test.go:54	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestKeyReleaseDispatchesNothing	tabapp/keys_v2_test.go:107	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestShiftEnterDispatchesItsOwnBinding	tabapp/keys_v2_test.go:125	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestPlainEnterDoesNotFireShiftEnter	tabapp/keys_v2_test.go:136	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestPasteIsNotKeys	tabapp/keys_v2_test.go:147	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestKeyDisambiguationFollowsTheTerminal	tabapp/keys_v2_test.go:165	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestSpaceConflictIsReported	tabapp/keys_v2_test.go:185	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TabApp.SetTabNavKeyForward	tabapp/options.go:475	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TabApp.SetTabNavKeyReverse	tabapp/options.go:482	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	Model.KeyDisambiguation	tabapp/model.go:56	terminal::key_press, terminal::key_name, Application::on_event	tabapp::named_chords_and_terminal_input
+tabapp	TestKeyDispatchOrder	tabapp/dispatch_test.go:96	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestHardcodedKeysQuit	tabapp/dispatch_test.go:75	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestUnbindKeyAllowsPageKey	tabapp/tabapp_test.go:109	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestBindKey	tabapp/tabapp_test.go:134	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestBindKeyHardcodedConflict	tabapp/tabapp_test.go:153	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestKeyDispatchHardcoded	tabapp/tabapp_test.go:176	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestKeyDispatchPageScoped	tabapp/tabapp_test.go:211	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestKeyDispatchUniversal	tabapp/tabapp_test.go:190	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestKeyDispatchPageScopedNotOnOtherPage	tabapp/tabapp_test.go:230	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestKeyDispatchPriority	tabapp/tabapp_test.go:263	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestKeyBindingAccessorsAndRegistry	tabapp/keys_test.go:117	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestUnbindKeyChains	tabapp/keys_test.go:152	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TabApp.BindKey	tabapp/keys.go:48	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TabApp.UnbindKey	tabapp/keys.go:68	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TabApp.IsUniversalKey	tabapp/keys.go:74	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TabApp.UniversalBindings	tabapp/keys.go:80	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TabApp.IsHardcoded	tabapp/keys.go:99	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	KeyBinding	tabapp/keys.go:26	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	KeyBinding.Key	tabapp/keys.go:33	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	KeyBinding.Label	tabapp/keys.go:36	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	KeyBinding.Msg	tabapp/keys.go:39	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	Msg	tabapp/messages.go:14	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	NoOpMsg	tabapp/messages.go:22	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	QuitMsg	tabapp/messages.go:19	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestNumberKeyNavigation	tabapp/tabapp_test.go:341	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestDigitKeyOutOfRangeAtCurrentLevel	tabapp/navigate_test.go:183	TabApp::bind, unbind, update, bindings and reserved	tabapp::dispatch_priority_and_binding_registry
+tabapp	TestFooterOrdersFixedKeysFirstThenSorted	tabapp/keys_test.go:19	TabApp::footer_line, glow_key, page_mut and footer_separator	tabapp::frame_footer_precedence_and_glow
+tabapp	TestFooterLabelPrecedence	tabapp/keys_test.go:37	TabApp::footer_line, glow_key, page_mut and footer_separator	tabapp::frame_footer_precedence_and_glow
+tabapp	TestFooterHidesEmptyLabelsAndFallsBack	tabapp/keys_test.go:59	TabApp::footer_line, glow_key, page_mut and footer_separator	tabapp::frame_footer_precedence_and_glow
+tabapp	TestFooterGlowsThePressedKey	tabapp/keys_test.go:86	TabApp::footer_line, glow_key, page_mut and footer_separator	tabapp::frame_footer_precedence_and_glow
+tabapp	TestSetFooterSeparator	tabapp/options_test.go:100	TabApp::footer_line, glow_key, page_mut and footer_separator	tabapp::frame_footer_precedence_and_glow
+tabapp	TabApp.SetFooterSeparator	tabapp/options.go:311	TabApp::footer_line, glow_key, page_mut and footer_separator	tabapp::frame_footer_precedence_and_glow
+tabapp	TestNew	tabapp/tabapp_test.go:12	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TestNewDefaultModel	tabapp/dispatch_test.go:39	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TestNewModelDefaults	tabapp/model_test.go:10	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TestUpdateReturnsTheSameModel	tabapp/dispatch_test.go:141	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TestViewNoContentMessage	tabapp/render_view_test.go:58	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TestHasContentWithoutRoot	tabapp/content_test.go:144	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TestEmptyAppIgnoresNavigation	tabapp/dispatch_test.go:663	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TabApp	tabapp/tabapp.go:65	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	New	tabapp/tabapp.go:143	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TabApp.Model	tabapp/tabapp.go:176	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model	tabapp/model.go:13	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	NewModel	tabapp/model.go:68	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.NavBarPosition	tabapp/model.go:15	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.NavBarAutoHide	tabapp/model.go:16	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.NavBarTimeout	tabapp/model.go:17	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.NavBarMode	tabapp/model.go:18	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.TabNavTimeout	tabapp/model.go:21	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.TabNavActive	tabapp/model.go:22	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.Theme	tabapp/model.go:25	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.ActivePage	tabapp/model.go:28	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.NavBarBelowHeader	tabapp/model.go:31	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.HeaderHeight	tabapp/model.go:32	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.NavBarHeight	tabapp/model.go:33	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.FooterHeight	tabapp/model.go:34	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.HeaderFrame	tabapp/model.go:35	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.FooterFrame	tabapp/model.go:36	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.ShowNavBarBorder	tabapp/model.go:37	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.ShowContentBorder	tabapp/model.go:38	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.KeyGlowEnabled	tabapp/model.go:39	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.WindowTitle	tabapp/model.go:43	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.TerminalColors	tabapp/model.go:44	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.ReportFocus	tabapp/model.go:45	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.MouseMode	tabapp/model.go:46	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.ProgressState	tabapp/model.go:47	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.ProgressValue	tabapp/model.go:48	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.Focused	tabapp/model.go:51	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.DarkBackground	tabapp/model.go:52	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.BackgroundKnown	tabapp/model.go:53	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.FollowsBackground	tabapp/model.go:54	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.ColorProfile	tabapp/model.go:55	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.OverlayCount	tabapp/model.go:59	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.OpenModals	tabapp/model.go:60	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	Model.Custom	tabapp/model.go:64	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TabApp.Root	tabapp/content.go:19	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TabApp.HasSections	tabapp/content.go:140	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TabApp.HasContent	tabapp/content.go:145	TabApp::default, Model, root and page navigation	tabapp::defaults_and_model
+tabapp	TestNewSection	tabapp/tabapp_test.go:787	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionAddPage	tabapp/tabapp_test.go:800	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionAddPages	tabapp/tabapp_test.go:813	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionAddSection	tabapp/tabapp_test.go:822	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionDepth	tabapp/tabapp_test.go:835	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionIsLeaf	tabapp/tabapp_test.go:858	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionNewAndRename	tabapp/section_test.go:9	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionAddSectionsVariadic	tabapp/section_test.go:19	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionChildPredicates	tabapp/section_test.go:30	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionDepthOfMixedTrees	tabapp/section_test.go:62	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionItemCount	tabapp/section_test.go:80	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestAddSection	tabapp/tabapp_test.go:870	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestAddSectionEmpty	tabapp/tabapp_test.go:884	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestNestedSections	tabapp/tabapp_test.go:985	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSetRootSizesNavPathToDepth	tabapp/content_test.go:50	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestPagesAtTheCurrentLevel	tabapp/content_test.go:91	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestAddPageAndAddSectionKeepNavPathInShape	tabapp/content_test.go:120	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestAddSectionRejectsConflictingPageKeys	tabapp/content_test.go:20	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSetRootValidatesPageKeys	tabapp/content_test.go:159	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSetRootStartsOver	tabapp/content_test.go:185	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestAddPageNoConflict	tabapp/tabapp_test.go:40	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestAddPageHardcodedConflict	tabapp/tabapp_test.go:69	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestFlatPagesWithSections	tabapp/tabapp_test.go:972	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestNavigateToPathNoContent	tabapp/navigate_test.go:118	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestNavigateToPathFlatPages	tabapp/navigate_test.go:106	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestViewEmptySectionShowsNoContent	tabapp/render_view_test.go:195	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section	tabapp/section.go:13	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	NewSection	tabapp/section.go:20	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.Name	tabapp/section.go:29	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.SetName	tabapp/section.go:34	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.AddSection	tabapp/section.go:52	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.AddSections	tabapp/section.go:58	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.AddPage	tabapp/section.go:64	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.AddPages	tabapp/section.go:70	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.IsLeaf	tabapp/section.go:91	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.HasPages	tabapp/section.go:86	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.HasSections	tabapp/section.go:81	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.Depth	tabapp/section.go:98	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.ItemCount	tabapp/section.go:115	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.Pages	tabapp/section.go:47	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	Section.Sections	tabapp/section.go:41	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TabApp.SetRoot	tabapp/content.go:26	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TabApp.AddSection	tabapp/content.go:90	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TabApp.AddPage	tabapp/content.go:118	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TabApp.Pages	tabapp/content.go:11	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestSectionSetName	tabapp/tabapp_test.go:965	Section::new, depth, len and TabApp::set_root/add_section/add_page	tabapp::content_tree_and_atomic_validation
+tabapp	TestPopToBreadcrumbReturnsToTheRecordedPosition	tabapp/breadcrumb_test.go:11	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestPopToBreadcrumbRestoresTheNewestCrumb	tabapp/breadcrumb_test.go:49	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNavigateToPathPageBesideSections	tabapp/navigate_test.go:23	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNavigateToRootItemSectionLandsOnFirstPage	tabapp/navigate_test.go:41	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNavigateToPathResetsBreadcrumbs	tabapp/navigate_test.go:56	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNavigateToPathRejectsBadInput	tabapp/navigate_test.go:77	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNavigateToPathIgnoresIndicesBelowPage	tabapp/navigate_test.go:95	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNavigateToPathMsgViaUpdate	tabapp/navigate_test.go:124	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNavPathReturnsCopy	tabapp/navigate_test.go:140	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestDigitKeySelectsPageAtCurrentLevel	tabapp/navigate_test.go:167	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNextPrevPageCycleWithinCurrentLevel	tabapp/navigate_test.go:197	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNextPageAtDeepestLevel	tabapp/navigate_test.go:220	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestActiveAndSetActiveSyncTheModel	tabapp/navigation_more_test.go:29	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestCurrentSectionIndexRange	tabapp/navigation_more_test.go:53	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestEnterSectionPushesBreadcrumbAndResetsDeeperLevels	tabapp/navigation_more_test.go:71	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestEnterSectionErrorsLeavePositionAlone	tabapp/navigation_more_test.go:96	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestPopToBreadcrumbRestoresAndTruncates	tabapp/navigation_more_test.go:128	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestBreadcrumbsReturnsCopy	tabapp/navigation_more_test.go:172	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestSwitchSectionResetsDeeperLevels	tabapp/navigation_more_test.go:184	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestSwitchSectionErrors	tabapp/navigation_more_test.go:208	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestNavigateToPathErrorKeepsBreadcrumbs	tabapp/navigation_more_test.go:242	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestActiveCountsPagesAtTheActiveLevel	tabapp/navigation_more_test.go:442	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestFocusStaysWithinThePath	tabapp/navigation_more_test.go:496	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestSwitchSection	tabapp/tabapp_test.go:917	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestSwitchSectionInvalid	tabapp/tabapp_test.go:942	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestBreadcrumb	tabapp/tabapp_test.go:954	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.Active	tabapp/navigation.go:12	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.SetActive	tabapp/navigation.go:19	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.NavPath	tabapp/navigation.go:26	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.Breadcrumbs	tabapp/navigation.go:108	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.CurrentSectionIndex	tabapp/navigation.go:115	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.EnterSection	tabapp/navigation.go:122	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.PopToBreadcrumb	tabapp/navigation.go:149	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.SwitchSection	tabapp/navigation.go:168	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.NavigateToPath	tabapp/navigation.go:181	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TabApp.NavigateToRootItem	tabapp/navigation.go:221	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	NavigateToPageMsg	tabapp/messages.go:59	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	NavigateToPageMsg.Index	tabapp/messages.go:60	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	NavigateNextPageMsg	tabapp/messages.go:64	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	NavigatePrevPageMsg	tabapp/messages.go:67	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	NavigateToPathMsg	tabapp/messages.go:113	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	NavigateToPathMsg.Path	tabapp/messages.go:114	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	EnterSectionMsg	tabapp/messages.go:94	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	EnterSectionMsg.Level	tabapp/messages.go:95	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	EnterSectionMsg.Index	tabapp/messages.go:96	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	PopToBreadcrumbMsg	tabapp/messages.go:100	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	PopToBreadcrumbMsg.BreadcrumbIndex	tabapp/messages.go:101	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	Breadcrumb	tabapp/section.go:121	TabApp::navigate, enter_section, switch_section, pop_breadcrumb, select_page	tabapp::paths_breadcrumbs_and_mixed_depth
+tabapp	TestTabNavigation	tabapp/tabapp_test.go:297	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestShiftTabNavigation	tabapp/tabapp_test.go:327	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestStripWrapsOntoCrumb	tabapp/strip_nav_test.go:57	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestStripBackspaceGoesUpALevel	tabapp/strip_nav_test.go:70	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestStripCrumbRoundTripKeepsDeepSelection	tabapp/strip_nav_test.go:91	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestExpandedBarKeepsLevelArrows	tabapp/strip_nav_test.go:117	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestStripHintNamesItsKeys	tabapp/strip_nav_test.go:138	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestEscLeavesTabNavigation	tabapp/dispatch_test.go:149	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestCtrlArrowsSwitchSectionsInExpandedMode	tabapp/dispatch_test.go:267	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestTabNavKeysAreConfigurable	tabapp/dispatch_test.go:319	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestSidebarUsesListKeys	tabapp/navigation_more_test.go:318	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestSetNavBarPositionLeftInExpandedModeSetsLevel	tabapp/options_test.go:142	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestExpandedDownStopsOnAPage	tabapp/navigation_more_test.go:469	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestHintNamesTheStartKeyWhileNavigationIsOff	tabapp/modes_test.go:149	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TestNavbarHintNamesTheForwardKey	tabapp/render_navbar_test.go:354	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TabApp.TabNavActive	tabapp/options.go:502	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	TabApp.TabNavLevel	tabapp/tabnav.go:204	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	NavigateNextSectionMsg	tabapp/messages.go:105	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+tabapp	NavigatePrevSectionMsg	tabapp/messages.go:108	TabApp::update, set_mode, set_position and focused_crumb	tabapp::compact_and_expanded_focus
+examples/example-demo	ToggleSettingsMsg	examples/example-demo/messages.go:8	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	LeaveSettingsMsg	examples/example-demo/messages.go:11	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	SettingsMoveMsg	examples/example-demo/messages.go:14	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	TestSettingsRowsAlign	examples/example-demo/render_test.go:68	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	TestRenderSettingsPopup	examples/example-demo/render_test.go:110	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	TestSettingsPopupRoundTrip	examples/example-demo/settings_test.go:368	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	TestMoveCursorWraps	examples/example-demo/settings_test.go:15	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	TestRowWindow	examples/example-demo/terminal_test.go:236	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	TestSettingsPopupScrollsOnAShortTerminal	examples/example-demo/terminal_test.go:261	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	TestRowsHaveLabelsAndFittingDescriptions	examples/example-demo/settings_test.go:278	Demo::open_settings and settings::row_window	showcase::showcase::reference_tests::popup_navigation_display_and_keys
+examples/example-demo	SettingsAdjustMsg	examples/example-demo/messages.go:17	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	SettingsResetMsg	examples/example-demo/messages.go:20	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	CyberpunkPalette	examples/example-demo/customtheme.go:23	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	CyberpunkTheme	examples/example-demo/customtheme.go:59	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestAdjustThemeWrapsAndEmitsSetTheme	examples/example-demo/settings_test.go:25	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestAdjustPositionAndModeEmitLibraryMsgs	examples/example-demo/settings_test.go:43	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestAdjustTimeoutsUseLibraryDeltas	examples/example-demo/settings_test.go:64	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestAdjustTimeoutsClampSnapshot	examples/example-demo/settings_test.go:82	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestChromeRowsEmitToggles	examples/example-demo/settings_test.go:96	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestBandHeightRowsSetAndClamp	examples/example-demo/settings_test.go:115	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestBandFrameRowsCycleThePicker	examples/example-demo/settings_test.go:146	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestNavOrderRowIgnoredForSidebar	examples/example-demo/settings_test.go:224	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestRowValueFormatting	examples/example-demo/settings_test.go:236	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestDemoThemesUniqueWithCyberpunkLast	examples/example-demo/settings_test.go:298	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestSettingsResetRestoresDefaults	examples/example-demo/settings_test.go:415	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestTerminalSettingsRows	examples/example-demo/terminal_test.go:174	settings::adjust, defaults, values and theme::cyberpunk	showcase::showcase::reference_tests::settings_values_and_adjustments
+examples/example-demo	TestCycleNotificationWalksTheLevels	examples/example-demo/overlays_test.go:38	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	TestStackKeyTogglesThreeModals	examples/example-demo/overlays_test.go:57	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	TestFrontKeyBringsModalAForward	examples/example-demo/overlays_test.go:81	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	TestClearKeyLeavesOnlyItsNotification	examples/example-demo/overlays_test.go:119	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	TestNotifyKeysStackByZIndex	examples/example-demo/overlays_test.go:138	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	TestHelpKeyShowsTheHelpModal	examples/example-demo/overlays_test.go:159	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	ToggleDemoModalMsg	examples/example-demo/messages.go:35	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	StackDemoModalsMsg	examples/example-demo/messages.go:38	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	FrontDemoModalMsg	examples/example-demo/messages.go:42	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	ClearOverlaysMsg	examples/example-demo/messages.go:45	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	CycleNotificationMsg	examples/example-demo/messages.go:49	Demo::actions, Msg::ToggleModal, tabapp::overlays	showcase::showcase::reference_tests::help_and_modal_precedence
+examples/example-demo	TestTerminalPageReportsTheTerminal	examples/example-demo/terminal_test.go:58	Demo::init, report_background, report_version, tick and terminal Page	showcase::showcase::reference_tests::terminal_page_displays_reports_and_progress
+examples/example-demo	TestDemoDeclaresTerminalFeatures	examples/example-demo/terminal_test.go:91	Demo::init, report_background, report_version, tick and terminal Page	showcase::showcase::reference_tests::terminal_page_displays_reports_and_progress
+examples/example-demo	TestProgressRun	examples/example-demo/terminal_test.go:105	Demo::init, report_background, report_version, tick and terminal Page	showcase::showcase::reference_tests::terminal_page_displays_reports_and_progress
+examples/example-demo	TestStepProgress	examples/example-demo/terminal_test.go:143	Demo::init, report_background, report_version, tick and terminal Page	showcase::showcase::reference_tests::terminal_page_displays_reports_and_progress
+examples/example-demo	TestCopyThemeName	examples/example-demo/terminal_test.go:159	Demo::init, report_background, report_version, tick and terminal Page	showcase::showcase::reference_tests::terminal_page_displays_reports_and_progress
+examples/example-demo	RunProgressMsg	examples/example-demo/messages.go:53	Demo::init, report_background, report_version, tick and terminal Page	showcase::showcase::reference_tests::terminal_page_displays_reports_and_progress
+examples/example-demo	CopyThemeNameMsg	examples/example-demo/messages.go:60	Demo::init, report_background, report_version, tick and terminal Page	showcase::showcase::reference_tests::terminal_page_displays_reports_and_progress
+examples/example-demo	TestBuildApp	examples/example-demo/settings_test.go:311	Demo::new, pages::catalog, pages::showcase and typed actions	showcase::showcase::tests::showcase_and_catalog
+examples/example-demo	ToggleCyberpunkMsg	examples/example-demo/messages.go:26	Demo::new, pages::catalog, pages::showcase and typed actions	showcase::showcase::tests::showcase_and_catalog
+examples/example-demo	CycleFakeTabMsg	examples/example-demo/messages.go:29	Demo::new, pages::catalog, pages::showcase and typed actions	showcase::showcase::tests::showcase_and_catalog
+examples/example-demo	MoveCursorMsg	examples/example-demo/messages.go:32	Demo::new, pages::catalog, pages::showcase and typed actions	showcase::showcase::tests::showcase_and_catalog
+examples/example-demo	StepThemeMsg	examples/example-demo/messages.go:23	Demo::new, pages::catalog, pages::showcase and typed actions	showcase::showcase::tests::showcase_and_catalog
+tabapp	TestOverlayStackIDsIncrease	tabapp/overlay_stack_test.go:32	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayStackRejectsInvalidOverlays	tabapp/overlay_stack_test.go:50	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayStackKeepsZOrderThenInsertionOrder	tabapp/overlay_stack_test.go:74	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayStackHideOperations	tabapp/overlay_stack_test.go:154	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayStackKeyRouting	tabapp/overlay_stack_test.go:189	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayStackBringToFront	tabapp/overlay_stack_test.go:236	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestShowOverlayKeyConflictWrapsErrKeyConflict	tabapp/overlay_stack_test.go:287	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.ShowOverlay	tabapp/overlays.go:24	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.MustShowOverlay	tabapp/overlays.go:84	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.HideOverlay	tabapp/overlays.go:127	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.HideOverlayByID	tabapp/overlays.go:138	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.HideAllOverlays	tabapp/overlays.go:151	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.HasOverlay	tabapp/overlays.go:160	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.ActiveOverlay	tabapp/overlays.go:167	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.TopOverlay	tabapp/overlays.go:172	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.OverlayCount	tabapp/overlays.go:180	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TabApp.BringToFront	tabapp/overlays.go:214	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestShowOverlay	tabapp/tabapp_test.go:364	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestShowOverlayNoExitKey	tabapp/tabapp_test.go:384	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestShowOverlayHardcodedConflict	tabapp/tabapp_test.go:397	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestHideOverlay	tabapp/tabapp_test.go:410	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayExitKey	tabapp/tabapp_test.go:429	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayKeyHandler	tabapp/tabapp_test.go:451	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayBlocksPageKeys	tabapp/tabapp_test.go:478	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayNonBlockingAllowsPageKeys	tabapp/tabapp_test.go:504	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestHardcodedKeysWorkWithOverlay	tabapp/tabapp_test.go:530	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayZIndexStacking	tabapp/tabapp_test.go:655	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlaySameZIndexOrder	tabapp/tabapp_test.go:690	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestHideOverlayByID	tabapp/tabapp_test.go:709	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestHideAllOverlays	tabapp/tabapp_test.go:736	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestBringToFront	tabapp/tabapp_test.go:758	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestModelOverlayCountTracksStack	tabapp/model_sync_test.go:245	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayKeyMsgRoundTrip	tabapp/model_sync_test.go:159	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayMsgDismissOverlay	tabapp/overlay_msgs_test.go:180	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	TestOverlayMsgClearAllOverlays	tabapp/overlay_msgs_test.go:140	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	DismissOverlayMsg	tabapp/messages.go:88	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	ClearAllOverlaysMsg	tabapp/messages.go:235	TabApp::show, hide_by_id, bring_to_front, update; OverlayStack::ids, top	tabapp::overlay_stack_validation_dispatch_and_order
+tabapp	ShowNotificationMsg	tabapp/messages.go:71	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ShowNotificationMsg.Level	tabapp/messages.go:72	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ShowNotificationMsg.Message	tabapp/messages.go:73	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ShowNotificationMsg.ZIndex	tabapp/messages.go:74	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ShowModalMsg	tabapp/messages.go:80	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ShowModalMsg.Title	tabapp/messages.go:81	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ShowModalMsg.Content	tabapp/messages.go:82	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ShowModalMsg.ZIndex	tabapp/messages.go:83	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ShowModalMsg.SizePct	tabapp/messages.go:84	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ToggleModalMsg	tabapp/messages.go:220	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ToggleModalMsg.Title	tabapp/messages.go:221	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ToggleModalMsg.Content	tabapp/messages.go:222	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ToggleModalMsg.ZIndex	tabapp/messages.go:223	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ToggleModalMsg.SizePct	tabapp/messages.go:224	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	ToggleModalMsg.BorderColor	tabapp/messages.go:225	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	BringOverlayToFrontMsg	tabapp/messages.go:230	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	BringOverlayToFrontMsg.Name	tabapp/messages.go:231	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayStackNotificationTimeoutCommand	tabapp/overlay_stack_test.go:88	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayStackShowModalRecordsAndRestyles	tabapp/overlay_stack_test.go:116	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayStackSyncDropsStaleNamedIDs	tabapp/overlay_stack_test.go:260	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestModalFollowsThemeChange	tabapp/layout_test.go:114	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestStyledModalIgnoresThemeChange	tabapp/layout_test.go:129	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOpenModalsPrunedWhenModalClosesByExitKey	tabapp/model_sync_test.go:263	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestToggleModalMsgUsesCurrentTheme	tabapp/model_sync_test.go:288	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestToggleModalMsgBorderColorOverride	tabapp/model_sync_test.go:307	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestShowModalRendersTitle	tabapp/model_sync_test.go:320	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayMsgShowNotification	tabapp/overlay_msgs_test.go:56	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayMsgToggleModalOpensThenCloses	tabapp/overlay_msgs_test.go:83	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayMsgBringOverlayToFront	tabapp/overlay_msgs_test.go:113	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayMsgShowModalSizeAndZIndex	tabapp/overlay_msgs_test.go:156	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayMsgCreateModalBorderColor	tabapp/overlay_msgs_test.go:199	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayMsgShowModal	tabapp/overlay_msgs_test.go:220	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TabApp.ShowNotification	tabapp/overlays.go:95	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TabApp.ShowModal	tabapp/overlays.go:113	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestModalBorderColorSurvivesThemeChange	tabapp/sidebar_width_test.go:15	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestShowNotification	tabapp/tabapp_test.go:550	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestShowNotificationWithTimeout	tabapp/tabapp_test.go:567	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestOverlayTimeoutMsg	tabapp/tabapp_test.go:590	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestShowModal	tabapp/tabapp_test.go:636	TabApp::show, tick, update, render; Msg::{ToggleModal,ShowModal,Notify}	tabapp::timed_and_named_overlays
+tabapp	TestAutohideTimerIgnoresStaleID	tabapp/dispatch_test.go:176	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestTabNavTimeoutIgnoresStaleID	tabapp/dispatch_test.go:202	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestKeyGlowTimeoutClearsOnlyTheCurrentGlow	tabapp/dispatch_test.go:225	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestSettingMessages	tabapp/dispatch_test.go:372	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestToggleAutohideMessages	tabapp/dispatch_test.go:476	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestTimerCommandsDeliverTheirMessages	tabapp/dispatch_test.go:638	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleNavBarPositionMsg	tabapp/messages.go:26	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleNavBarPositionMsg.LeftWidth	tabapp/messages.go:27	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetNavBarWidthMsg	tabapp/messages.go:31	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetNavBarWidthMsg.Width	tabapp/messages.go:32	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleNavBarAutoHideMsg	tabapp/messages.go:36	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetNavBarTimeoutMsg	tabapp/messages.go:39	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetNavBarTimeoutMsg.Duration	tabapp/messages.go:40	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	AdjustNavBarTimeoutMsg	tabapp/messages.go:44	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	AdjustNavBarTimeoutMsg.Delta	tabapp/messages.go:45	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetTabNavTimeoutMsg	tabapp/messages.go:49	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetTabNavTimeoutMsg.Duration	tabapp/messages.go:50	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	AdjustTabNavTimeoutMsg	tabapp/messages.go:54	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	AdjustTabNavTimeoutMsg.Delta	tabapp/messages.go:55	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetNavBarModeMsg	tabapp/messages.go:165	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetNavBarModeMsg.Mode	tabapp/messages.go:166	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleNavBarModeMsg	tabapp/messages.go:171	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetHeaderHeightMsg	tabapp/messages.go:175	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetHeaderHeightMsg.Height	tabapp/messages.go:176	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetFooterHeightMsg	tabapp/messages.go:181	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetFooterHeightMsg.Height	tabapp/messages.go:182	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetHeaderFrameMsg	tabapp/messages.go:186	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetHeaderFrameMsg.Frame	tabapp/messages.go:187	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetFooterFrameMsg	tabapp/messages.go:191	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	SetFooterFrameMsg.Frame	tabapp/messages.go:192	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleHeaderBorderMsg	tabapp/messages.go:197	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleNavBarBorderMsg	tabapp/messages.go:200	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleNavBarBelowHeaderMsg	tabapp/messages.go:203	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleFooterBorderMsg	tabapp/messages.go:207	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleContentBorderMsg	tabapp/messages.go:210	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	ToggleKeyGlowMsg	tabapp/messages.go:213	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestTogglePositionAfterSetter	tabapp/model_sync_test.go:57	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestAdjustTimeoutStartsFromConfiguredValue	tabapp/model_sync_test.go:68	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestAdjustTimeoutsClamp	tabapp/model_sync_test.go:82	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestSetNavBarAutoHideOffShowsBar	tabapp/model_sync_test.go:94	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestEnablingAutohideArmsTheTimer	tabapp/model_sync_test.go:110	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestToggleContentBorderMsg	tabapp/model_sync_test.go:126	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestToggleKeyGlowMsg	tabapp/model_sync_test.go:134	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestNavBarModeCycles	tabapp/modes_test.go:43	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestSetNavBarModeResetsCrumbFocusAndLevel	tabapp/options_test.go:112	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestSideBarWidthHasAMinimum	tabapp/sidebar_width_test.go:34	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestBandHeightSettersSyncModel	tabapp/frame_test.go:69	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestBandMessagesUpdateModel	tabapp/frame_test.go:85	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.HeaderHeight	tabapp/options.go:21	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.NavBarBelowHeader	tabapp/options.go:31	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.FooterHeight	tabapp/options.go:36	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.NavBarAutoHide	tabapp/options.go:41	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.NavBarAutoHideTimeout	tabapp/options.go:46	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.NavBarPosition	tabapp/options.go:51	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.NavBarWidth	tabapp/options.go:56	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetHeaderHeight	tabapp/options.go:70	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetNavBarBelowHeader	tabapp/options.go:85	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetFooterHeight	tabapp/options.go:93	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetHeaderFrame	tabapp/options.go:103	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.HeaderFrame	tabapp/options.go:109	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetFooterFrame	tabapp/options.go:116	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.FooterFrame	tabapp/options.go:122	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetShowHeaderBorder	tabapp/options.go:129	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetShowNavBarBorder	tabapp/options.go:141	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.ShowNavBarBorder	tabapp/options.go:147	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetShowFooterBorder	tabapp/options.go:154	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetShowContentBorder	tabapp/options.go:164	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.ShowContentBorder	tabapp/options.go:170	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetNavBarAutoHide	tabapp/options.go:414	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetNavBarAutoHideTimeout	tabapp/options.go:424	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetNavBarPosition	tabapp/options.go:431	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetNavBarWidth	tabapp/options.go:448	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.NavBarMode	tabapp/options.go:454	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetNavBarMode	tabapp/options.go:463	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetTabNavKeyTimeout	tabapp/options.go:491	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.TabNavKeyTimeout	tabapp/options.go:497	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.SetKeyGlowEnabled	tabapp/options.go:319	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TabApp.KeyGlowEnabled	tabapp/options.go:328	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	NavBarPosition	tabapp/tabapp.go:14	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	NavBarTop	tabapp/tabapp.go:18	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	NavBarLeft	tabapp/tabapp.go:20	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	NavBarMode	tabapp/tabapp.go:25	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	NavBarCompact	tabapp/tabapp.go:30	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	NavBarExpanded	tabapp/tabapp.go:32	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	NavBarPath	tabapp/tabapp.go:35	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	NavBarColumns	tabapp/tabapp.go:38	TabApp::init, tick, update, set_position, set_mode; Model; Msg	tabapp::settings_and_generation_timers
+tabapp	TestWindowSizeSetsTheFrame	tabapp/dispatch_test.go:255	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestViewDeclaresTheFrame	tabapp/keypress_test.go:58	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	SetWindowTitleMsg	tabapp/messages.go:119	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	SetWindowTitleMsg.Title	tabapp/messages.go:120	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	ToggleTerminalColorsMsg	tabapp/messages.go:125	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	ToggleReportFocusMsg	tabapp/messages.go:128	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	SetMouseModeMsg	tabapp/messages.go:131	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	SetMouseModeMsg.Mode	tabapp/messages.go:132	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	SetProgressMsg	tabapp/messages.go:137	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	SetProgressMsg.State	tabapp/messages.go:138	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	SetProgressMsg.Value	tabapp/messages.go:139	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.SetWindowTitle	tabapp/terminal.go:14	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.SetTerminalColors	tabapp/terminal.go:24	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.SetReportFocus	tabapp/terminal.go:33	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.SetMouseMode	tabapp/terminal.go:46	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.SetProgress	tabapp/terminal.go:55	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.SetProgramOptions	tabapp/terminal.go:67	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.SetInitCmds	tabapp/terminal.go:76	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestTerminalColorsFollowTheTheme	tabapp/terminal_test.go:74	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestProgramSetsAndRestoresTheTerminal	tabapp/terminal_test.go:110	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestProgramFollowsAThemeChange	tabapp/terminal_test.go:145	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestWindowTitle	tabapp/terminal_test.go:160	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestProgressBar	tabapp/terminal_test.go:179	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestFocusReporting	tabapp/terminal_test.go:209	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestMousePassThrough	tabapp/terminal_test.go:280	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TestRunWithProgramOptions	tabapp/terminal_test.go:307	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.Run	tabapp/tabapp.go:182	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	TabApp.Init	tabapp/tabapp.go:191	terminal::run_stream, Session::apply; TabApp::init, on_event, settings	tabapp::terminal_reports_commands_and_stream
+tabapp	UseAdaptiveThemeMsg	tabapp/messages.go:144	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	UseAdaptiveThemeMsg.Light	tabapp/messages.go:145	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	UseAdaptiveThemeMsg.Dark	tabapp/messages.go:146	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	SetThemeMsg	tabapp/messages.go:151	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	SetThemeMsg.Theme	tabapp/messages.go:152	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	CycleThemeMsg	tabapp/messages.go:157	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	CycleThemeMsg.Direction	tabapp/messages.go:158	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	CycleThemeMsg.Themes	tabapp/messages.go:159	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TestUpdateSetThemeMsg	tabapp/model_sync_test.go:198	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TestCycleThemeStartsFromActiveTheme	tabapp/model_sync_test.go:208	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TestCycleThemeWraps	tabapp/model_sync_test.go:219	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TestCycleThemeUnknownStartsAtFirst	tabapp/model_sync_test.go:227	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TabApp.UseTheme	tabapp/options.go:361	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TabApp.UseAdaptiveTheme	tabapp/terminal.go:87	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TestAdaptiveThemeFollowsTheBackground	tabapp/terminal_test.go:361	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TestUseThemeTakesFooterColorsFromThePalette	tabapp/options_test.go:226	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+tabapp	TestThemeMessages	tabapp/dispatch_test.go:502	TabApp::update; Msg::{AdaptiveTheme,Theme,CycleTheme,Background}	tabapp::themes_adaptive_and_cycle
+examples/example-demo	TestEveryCellHasBackground	examples/example-demo/render_test.go:41	Showcase::render, Demo::render, TabApp::navigate	showcase::showcase::reference_tests::every_page_borders_and_reversed_band_colors
+examples/example-demo	TestRenderWithAllBorders	examples/example-demo/render_test.go:134	Showcase::render, Demo::render, TabApp::navigate	showcase::showcase::reference_tests::every_page_borders_and_reversed_band_colors
+examples/example-demo	TestRenderEveryPage	examples/example-demo/render_test.go:154	Showcase::render, Demo::render, TabApp::navigate	showcase::showcase::reference_tests::every_page_borders_and_reversed_band_colors
+examples/example-demo	TestRenderBandFramesAndHeights	examples/example-demo/render_test.go:176	Showcase::render, Demo::render, TabApp::navigate	showcase::showcase::reference_tests::every_page_borders_and_reversed_band_colors
+examples/example-demo	TestFilledBandsReverseTheirText	examples/example-demo/render_test.go:205	Showcase::render, Demo::render, TabApp::navigate	showcase::showcase::reference_tests::every_page_borders_and_reversed_band_colors
+examples/example-demo	TestResetDiff	examples/example-demo/settings_test.go:178	settings::reset_messages, Demo::actions	showcase::showcase::reference_tests::reset_emits_only_differences_in_order
+examples/example-demo	TestEmitInOrderKeepsTheOrder	examples/example-demo/overlays_test.go:179	settings::reset_messages, Demo::actions	showcase::showcase::reference_tests::reset_emits_only_differences_in_order
+examples/example-demo	TestDemoRunsHeadless	examples/example-demo/terminal_test.go:314	terminal::run_stream, Demo::new	showcase::showcase::reference_tests::headless_settings_stream
+examples/example-demo	main	examples/example-demo/main.go:92	terminal::run_stream, Demo::new	showcase::showcase::reference_tests::headless_settings_stream
+tabapp	TestCustomHandlerResultIsHonoured	tabapp/dispatch_test.go:339	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestUpdateForwardsUnknownMsgToCustomHandler	tabapp/model_sync_test.go:180	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestReportsReachTheHandlerAfterTheModel	tabapp/terminal_test.go:250	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetCustomMessageHandler	tabapp/options.go:512	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	KeyHandler	tabapp/keys.go:19	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Model.SetCustom	tabapp/model.go:90	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Model.GetCustom	tabapp/model.go:97	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Model.GetCustomString	tabapp/model.go:103	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Model.GetCustomInt	tabapp/model.go:112	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Model.GetCustomBool	tabapp/model.go:121	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestModelCustomAccessors	tabapp/model_test.go:39	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestOptionGettersMirrorSetters	tabapp/options_test.go:15	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestSettersSyncModel	tabapp/model_sync_test.go:18	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestFrameSettersSyncModel	tabapp/frame_test.go:36	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Frame	tabapp/frame.go:6	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	FrameNone	tabapp/frame.go:10	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	FrameTheme	tabapp/frame.go:12	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	FrameSingle	tabapp/frame.go:14	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	FrameDouble	tabapp/frame.go:16	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	FrameFill	tabapp/frame.go:19	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Frame.String	tabapp/frame.go:23	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestFrameString	tabapp/frame_test.go:20	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestNavBarModeString	tabapp/options_test.go:205	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	NavBarMode.String	tabapp/tabapp.go:42	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	HeaderFunc	tabapp/options.go:18	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetHeader	tabapp/options.go:62	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.NavBarHeight	tabapp/options.go:26	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetNavBarHeight	tabapp/options.go:77	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.ShowHeaderBorder	tabapp/options.go:134	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.ShowFooterBorder	tabapp/options.go:159	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetNavBarBorderStyle	tabapp/options.go:175	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetNavBarBorderColor	tabapp/options.go:181	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetContentBorderStyle	tabapp/options.go:187	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetContentBorderColor	tabapp/options.go:193	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetContentBackground	tabapp/options.go:217	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.ContentBackground	tabapp/options.go:223	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetFooterBorderStyle	tabapp/options.go:229	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetFooterBorderColor	tabapp/options.go:235	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetFooterStyle	tabapp/options.go:241	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetTabStyle	tabapp/options.go:259	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetActiveTabStyle	tabapp/options.go:265	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetFooterKeyColor	tabapp/options.go:272	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetFooterValueColor	tabapp/options.go:279	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.TabStyle	tabapp/options.go:285	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.ActiveTabStyle	tabapp/options.go:290	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SelectedInactiveStyle	tabapp/options.go:295	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.FooterKeyColor	tabapp/options.go:300	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.FooterValueColor	tabapp/options.go:305	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetKeyGlowDuration	tabapp/options.go:334	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.KeyGlowDuration	tabapp/options.go:340	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.SetKeyGlowColor	tabapp/options.go:346	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TabApp.KeyGlowColor	tabapp/options.go:352	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Breadcrumb.Level	tabapp/section.go:127	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Breadcrumb.SectionIndex	tabapp/section.go:132	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Breadcrumb.PageIndex	tabapp/section.go:137	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	Breadcrumb.Path	tabapp/section.go:142	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	ExampleTabApp_SetCustomMessageHandler	tabapp/example_test.go:51	Model::set_custom, get_custom; TabApp::on_message_result, header; Theme and Model options	tabapp::options_handlers_and_typed_custom_values
+tabapp	TestContentBorderBlend	tabapp/border_blend_test.go:46	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestSetBorderBlend	tabapp/border_blend_test.go:71	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestPageBorderColorBeatsTheBlend	tabapp/border_blend_test.go:89	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestNavBarBorderBlend	tabapp/border_blend_test.go:101	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestModalBorderBlend	tabapp/border_blend_test.go:120	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TabApp.SetBorderBlend	tabapp/options.go:202	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TabApp.BorderBlend	tabapp/options.go:211	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestHeaderFrames	tabapp/frame_test.go:112	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestFooterFrames	tabapp/frame_test.go:158	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestFooterHeightZeroHidesFooter	tabapp/frame_test.go:204	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestBandsAtHeightZeroKeepTheFrame	tabapp/frame_test.go:341	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestViewFitsTerminalWithAllBorders	tabapp/layout_test.go:27	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestNavBarBelowHeaderOrder	tabapp/layout_test.go:70	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestContentBorderKeepsFooterVisible	tabapp/layout_test.go:88	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestViewFrameWithNavBarHidden	tabapp/render_view_test.go:69	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestViewHeaderBand	tabapp/render_view_test.go:110	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestViewContentSection	tabapp/render_view_test.go:160	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestViewPadsAndColorsEveryCell	tabapp/render_view_test.go:247	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestViewNavSectionClipsToBarHeight	tabapp/render_view_test.go:363	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestPageBorderOverridesTheContentBorder	tabapp/render_view_test.go:378	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestContentBackgroundFillsTheContentArea	tabapp/render_view_test.go:414	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestViewAtDegenerateSizes	tabapp/render_view_test.go:474	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestNavBarBorderCoversBothPositions	tabapp/sidebar_width_test.go:69	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TabApp.View	tabapp/view.go:18	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TabApp.Render	tabapp/view.go:32	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TabApp.SetWidth	tabapp/options.go:247	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TabApp.SetHeight	tabapp/options.go:253	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	ExampleTabApp_SetHeaderFrame	tabapp/example_test.go:93	TabApp::render, set_border_blend; Page overrides; Ratatui cell foreground and background	tabapp::border_gradients_page_overrides_and_frame_bounds
+tabapp	TestPathShowsRouteAndDropDown	tabapp/modes_test.go:53	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestColumnsListEveryLevel	tabapp/modes_test.go:107	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarRendersWithAFocusOutsideThePath	tabapp/navigation_more_test.go:521	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarCompactFlatStrip	tabapp/render_navbar_test.go:28	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarCompactCrumbsAtDepth	tabapp/render_navbar_test.go:50	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarCompactCrumbFocusStyles	tabapp/render_navbar_test.go:63	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarExpandedRows	tabapp/render_navbar_test.go:89	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarExpandedSkipsLevelsUnderAPage	tabapp/render_navbar_test.go:126	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarPathRouteAndDropDown	tabapp/render_navbar_test.go:142	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarPathClampsFocus	tabapp/render_navbar_test.go:177	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarColumnsPadBlankSlots	tabapp/render_navbar_test.go:194	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarSideBarCompactLevels	tabapp/render_navbar_test.go:236	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarSideBarTreeExpandsAlongTheFocus	tabapp/render_navbar_test.go:280	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarSideBarTruncatesLongNames	tabapp/render_navbar_test.go:319	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TestNavbarListCellWidthUsesWidestPadding	tabapp/render_navbar_test.go:377	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	ExampleTabApp_SetNavBarMode	tabapp/example_test.go:85	TabApp::render, set_mode, update; Ratatui navigation cells and focus	tabapp::navigation_cells_and_sparse_columns
+tabapp	TabApp.MustSetRoot	tabapp/content.go:39	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TabApp.MustAddSection	tabapp/content.go:108	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TabApp.MustAddPage	tabapp/content.go:131	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestMustAddSectionPanicsOnConflict	tabapp/content_test.go:40	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestNavigationMessages	tabapp/dispatch_test.go:559	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	Example	tabapp/example_test.go:29	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	ExampleTabApp_Update	tabapp/example_test.go:69	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TabApp.MustBindKey	tabapp/keys.go:59	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestUpdateAppliesBuiltinMsgDirectly	tabapp/model_sync_test.go:148	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestExpandedTabKeysWrapAndResetDeeperLevels	tabapp/navigation_more_test.go:264	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestTabNavGuards	tabapp/navigation_more_test.go:368	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestNavigationHelpersOutOfRange	tabapp/navigation_more_test.go:390	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	Section.HasChildren	tabapp/section.go:76	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestStripLeftFromFirstItemFocusesCrumb	tabapp/strip_nav_test.go:24	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TabApp.Update	tabapp/tabapp.go:222	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestAddPageUniversalConflict	tabapp/tabapp_test.go:55	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestMustAddPagePanic	tabapp/tabapp_test.go:83	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestMustAddPageSuccess	tabapp/tabapp_test.go:97	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestMustBindKeyPanic	tabapp/tabapp_test.go:163	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestMustAddSection	tabapp/tabapp_test.go:896	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestMustAddSectionWithEmptySection	tabapp/tabapp_test.go:907	Result::unwrap on TabApp builders, TabApp::{navigate,update,set_mode}	tabapp::navigation_transactions_and_builder_errors
+tabapp	TestFilledHeaderTakesFillColors	tabapp/frame_test.go:219	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestFilledFooterReversesKeys	tabapp/frame_test.go:265	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestFilledFooterColorsPlainText	tabapp/frame_test.go:316	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestFramesRenderBeforeTheTerminalSizeArrives	tabapp/frame_test.go:357	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestOverlayCellsKeepOverlayBackground	tabapp/overlay_fill_test.go:17	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestViewFooterClipsAndSitsAtBottom	tabapp/render_view_test.go:210	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestDrawOverlayPlacement	tabapp/render_view_test.go:264	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestOverlayFillUsesOverlayOrThemeBackground	tabapp/render_view_test.go:307	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestOverlaysCompositeInZOrder	tabapp/render_view_test.go:342	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestSideBarTallerThanTheContentKeepsTheFooter	tabapp/render_view_test.go:456	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestOverlayTimeoutMsgWrongID	tabapp/tabapp_test.go:619	TabApp::render, footer_line; overlay compositing, terminal bands	tabapp::filled_bands_footer_clipping_and_layers
+tabapp	TestBandOf	tabapp/frame_test.go:374	terminal::{key_press,key_message}; TabApp::render top and bottom band bounds	tabapp::synthesized_keys_and_band_alignment
+tabapp	TestKeyPressDetails	tabapp/keypress_test.go:28	terminal::{key_press,key_message}; TabApp::render top and bottom band bounds	tabapp::synthesized_keys_and_band_alignment
+tabapp	TestRunWithoutATerminalReturnsAnError	tabapp/terminal_test.go:341	terminal::run without a controlling terminal	tabapp::no_controlling_terminal_returns_error
+tabapp	TestUseThemeAppliesEverywhere	tabapp/options_test.go:169	TabApp::update; notification_config; Theme	theme_terminal::theme_applies_to_all_app_components_and_notification_defaults
+tabapp	TestNavigateToPathRepairsPathLength	tabapp/navigation_more_test.go:428	TabApp::navigate rebuilds the complete vector	lib::tabapp::navigation::tests::a_valid_path_replaces_a_stale_internal_path
+examples/example-demo	SettingsMoveMsg.Delta	examples/example-demo/messages.go:14	Action::{Row,Adjust,Theme,Move,Modal,Front}; Demo::actions	showcase::showcase::reference_tests::action_fields_route_both_axes_and_modal_ids
+examples/example-demo	SettingsAdjustMsg.Delta	examples/example-demo/messages.go:17	Action::{Row,Adjust,Theme,Move,Modal,Front}; Demo::actions	showcase::showcase::reference_tests::action_fields_route_both_axes_and_modal_ids
+examples/example-demo	StepThemeMsg.Delta	examples/example-demo/messages.go:23	Action::{Row,Adjust,Theme,Move,Modal,Front}; Demo::actions	showcase::showcase::reference_tests::action_fields_route_both_axes_and_modal_ids
+examples/example-demo	MoveCursorMsg.DX	examples/example-demo/messages.go:32	Action::{Row,Adjust,Theme,Move,Modal,Front}; Demo::actions	showcase::showcase::reference_tests::action_fields_route_both_axes_and_modal_ids
+examples/example-demo	MoveCursorMsg.DY	examples/example-demo/messages.go:32	Action::{Row,Adjust,Theme,Move,Modal,Front}; Demo::actions	showcase::showcase::reference_tests::action_fields_route_both_axes_and_modal_ids
+examples/example-demo	ToggleDemoModalMsg.ID	examples/example-demo/messages.go:35	Action::{Row,Adjust,Theme,Move,Modal,Front}; Demo::actions	showcase::showcase::reference_tests::action_fields_route_both_axes_and_modal_ids
+examples/example-demo	FrontDemoModalMsg.ID	examples/example-demo/messages.go:42	Action::{Row,Adjust,Theme,Move,Modal,Front}; Demo::actions	showcase::showcase::reference_tests::action_fields_route_both_axes_and_modal_ids
+tabapp	BenchmarkViewTopBar	tabapp/bench_test.go:18	TabApp::render top navigation	bench-render::top navigation
+tabapp	BenchmarkViewSideBar	tabapp/bench_test.go:26	TabApp::render left navigation	bench-render::side navigation
+tabapp	BenchmarkViewWithOverlays	tabapp/bench_test.go:34	TabApp::render with two modals and a notification	bench-render::three overlays
+tabapp	BenchmarkKeyPress	tabapp/bench_test.go:45	TabApp::update on tab and right	bench-render::tab and right

@@ -28,9 +28,9 @@ enum Action {
     Fake,
     Cyberpunk,
     Notify,
-    Modal(usize),
+    Modal(char),
     Stack,
-    Front,
+    Front(char),
     Clear,
     Progress,
     Copy,
@@ -53,9 +53,11 @@ impl State {
             .unwrap_or(0)
     }
 }
+type SettingsView = Rc<std::cell::RefCell<Option<(usize, Vec<String>, Theme)>>>;
 struct Demo {
     app: TabApp<State, Action>,
     settings_id: Option<u64>,
+    settings_view: SettingsView,
     progress_at: Option<Duration>,
 }
 impl Demo {
@@ -75,6 +77,8 @@ impl Demo {
             setting: 0,
             terminal: None,
         });
+        app.model.nav_height = 2;
+        app.side_width = 22;
         settings::defaults(&mut app, Duration::ZERO);
         app.model.title = "tuiframework demo".into();
         app.model.report_focus = true;
@@ -93,11 +97,15 @@ impl Demo {
             );
             g.push(
                 Row::new()
-                    .cell(
-                        Cell::new(1, 1)
-                            .text(" tuiframework demo")
-                            .style(m.theme.text_heading),
-                    )
+                    .cell(Cell::new(1, 1).text(" tuiframework demo").style(
+                        if m.header_frame == Frame::Fill {
+                            m.theme
+                                .header_fill
+                                .add_modifier(tuiframework::ratatui::style::Modifier::BOLD)
+                        } else {
+                            m.theme.text_heading
+                        },
+                    ))
                     .cell(
                         Cell::new(2, 1)
                             .text(status)
@@ -105,7 +113,11 @@ impl Demo {
                                 tuiframework::layout::Alignment::Right,
                                 tuiframework::layout::VerticalAlignment::Center,
                             )
-                            .style(m.theme.muted_style),
+                            .style(if m.header_frame == Frame::Fill {
+                                m.theme.header_fill
+                            } else {
+                                m.theme.muted_style
+                            }),
                     ),
             );
         });
@@ -118,6 +130,7 @@ impl Demo {
         Self {
             app,
             settings_id: None,
+            settings_view: Default::default(),
             progress_at: None,
         }
     }
@@ -155,8 +168,8 @@ impl Demo {
                     m.custom.themes.last().unwrap().clone()
                 })),
                 Action::Move(x, y) => {
-                    m.custom.cursor.0 = (m.custom.cursor.0 + x).clamp(0, 2);
-                    m.custom.cursor.1 = (m.custom.cursor.1 + y).clamp(0, 2)
+                    m.custom.cursor.0 = m.custom.cursor.0.saturating_add(x).clamp(0, 2);
+                    m.custom.cursor.1 = m.custom.cursor.1.saturating_add(y).clamp(0, 2)
                 }
                 Action::Notify => {
                     let level = Level::ALL[m.custom.level];
@@ -173,31 +186,58 @@ impl Demo {
                     m.custom.level = (m.custom.level + 1) % 8;
                     messages.push(Msg::Notify(text.into(), level, 0))
                 }
-                Action::Modal(i) => {
-                    let (name, z, size) =
-                        [("Modal A", 5, 70), ("Modal B", 15, 50), ("Modal C", 25, 35)][i];
-                    messages.push(toggle(name, z, size))
+                Action::Modal(id) => {
+                    let p = &m.theme.palette;
+                    let (z,size,detail,border)=match id {
+                        'A'=>(5,70,"Press a again to close it, f to bring it to the front,\nor Esc to close whichever overlay is on top.",p.primary),
+                        'B'=>(15,50,"It renders above Modal A.",p.secondary),
+                        'C'=>(25,35,"It renders above A and B.",p.success),
+                        _=>continue
+                    };
+                    messages.push(toggle(
+                        &format!("Modal {id}"),
+                        format!("z-index {z}, {size}% of the screen.\n\n{detail}"),
+                        z,
+                        size,
+                        border,
+                    ));
                 }
                 Action::Stack => {
-                    for (i, size) in [70, 50, 30].into_iter().enumerate() {
-                        messages.push(toggle(&format!("Stack {}", i + 1), i as i32 + 1, size))
+                    let p = &m.theme.palette;
+                    for (i, (size, border)) in [(70, p.fg3), (50, p.warning), (30, p.error)]
+                        .into_iter()
+                        .enumerate()
+                    {
+                        let z = i as i32 + 1;
+                        let detail = if z == 1 {
+                            " Esc closes the top one first."
+                        } else {
+                            ""
+                        };
+                        messages.push(toggle(
+                            &format!("Stack {z}"),
+                            format!("z-index {z}, {size}%.{detail}"),
+                            z,
+                            size,
+                            border,
+                        ));
                     }
                 }
-                Action::Front => {
-                    let open = m.open_modals.contains_key("Modal A");
-                    if open {
-                        messages.push(Msg::BringToFront("Modal A".into()))
+                Action::Front(id) => {
+                    if !matches!(id, 'A'..='C') {
+                        continue;
                     }
-                    messages.push(Msg::Notify(
-                        if open {
-                            "Modal A brought to front"
-                        } else {
-                            "Modal A not open"
-                        }
-                        .into(),
-                        if open { Level::Tip } else { Level::Note },
-                        0,
-                    ))
+                    let title = format!("Modal {id}");
+                    let open = m.open_modals.contains_key(&title);
+                    if open {
+                        messages.push(Msg::BringToFront(title.clone()));
+                    }
+                    let (suffix, level) = if open {
+                        (" brought to front", Level::Tip)
+                    } else {
+                        (" not open", Level::Note)
+                    };
+                    messages.push(Msg::Notify(format!("{title}{suffix}"), level, 0));
                 }
                 Action::Clear => {
                     messages.push(Msg::ClearOverlays);
@@ -225,24 +265,35 @@ impl Demo {
     }
     fn close_settings(&mut self) {
         if let Some(id) = self.settings_id.take() {
-            self.app.hide_by_id(id)
+            self.app.hide_by_id(id);
         }
     }
     fn open_settings(&mut self, now: Duration) {
-        self.close_settings();
         let model = &self.app.model;
+        self.settings_view.replace(Some((
+            model.custom.setting,
+            settings::values(model).into(),
+            model.theme.clone(),
+        )));
+        if self
+            .settings_id
+            .is_some_and(|id| self.app.has_overlay_id(id))
+        {
+            return;
+        }
+        let view = self.settings_view.clone();
         let mut o = Overlay::modal();
         o.set_title("Settings")
             .set_exit_key("esc")
-            .set_width_pct(85)
-            .set_height_pct(85);
-        let current = model.custom.setting;
-        let values = settings::values(model);
-        let theme = model.theme.clone();
+            .set_z_index(50)
+            .set_width(66)
+            .set_height(26);
         o.set_content_func(move |g| {
+            let snapshot = view.borrow();
+            let (current, values, theme) = snapshot.as_ref().expect("open settings view");
+            let current = *current;
             let height = g.area.height;
-            let count = usize::from(height.saturating_sub(3)).clamp(1, 16);
-            let start = current.saturating_sub(count / 2).min(16 - count);
+            let (start, count) = settings::row_window(current, height.saturating_sub(3));
             for (i, value) in values.iter().enumerate().skip(start).take(count) {
                 let style = if i == current {
                     theme.label_style.text
@@ -252,14 +303,30 @@ impl Demo {
                 g.push(
                     Row::new()
                         .fixed(1)
-                        .cell(Cell::new(1, 1).text(fields::NAMES[i]).style(style))
-                        .cell(Cell::new(1, 1).text(value.clone()).style(style)),
+                        .cell(
+                            Cell::new(1, 1)
+                                .fixed_width(22)
+                                .text(format!("  {}", fields::NAMES[i]))
+                                .style(style),
+                        )
+                        .cell(
+                            Cell::new(1, 1)
+                                .text(if i == current {
+                                    format!("◂ {value} ▸")
+                                } else {
+                                    format!("  {value}")
+                                })
+                                .style(style),
+                        ),
                 );
             }
             pages::row(g, fields::HELP[current], 2, theme.muted_style);
             pages::row(
                 g,
-                "↑/↓ row · ←/→ change · r reset · Esc close",
+                format!(
+                    "↑/↓ row {}/16 · ←/→ or Enter change · r reset · Esc close",
+                    current + 1
+                ),
                 1,
                 theme.footer,
             );
@@ -271,21 +338,30 @@ impl Demo {
             ("left", Action::Adjust(-1)),
             ("right", Action::Adjust(1)),
             ("enter", Action::Adjust(1)),
+            ("space", Action::Adjust(1)),
             ("r", Action::Reset),
         ] {
             o.register_key(k, Msg::Custom(a));
         }
+        o.register_key("q", Msg::Quit);
         self.settings_id = Some(self.app.show(o, now).unwrap());
     }
 }
-fn toggle(name: &str, z: i32, size: i32) -> Msg<Action> {
+fn toggle(
+    name: &str,
+    content: String,
+    z: i32,
+    size: i32,
+    border: tuiframework::ratatui::style::Color,
+) -> Msg<Action> {
     Msg::ToggleModal {
         title: name.into(),
-        content: format!("z-index {z}, {size}% of the screen.\n\nEsc closes the top overlay."),
+        content,
         width: size,
         height: size,
         z,
         exit_key: "esc".into(),
+        border_color: Some(border),
     }
 }
 impl Application for Demo {
@@ -496,3 +572,6 @@ mod tests {
         }
     }
 }
+#[cfg(test)]
+#[path = "reference_tests.rs"]
+mod reference_tests;

@@ -30,9 +30,6 @@ fn tab(label: String, style: &FrameStyle, width: usize, margin: bool) -> Vec<Spa
     }
     spans
 }
-fn framed(f: Frame) -> bool {
-    matches!(f, Frame::Single | Frame::Double | Frame::Theme)
-}
 fn frame(
     area: Rect,
     buf: &mut Buffer,
@@ -47,7 +44,7 @@ fn frame(
         }
         return area.inner(Margin::new(1, 0));
     }
-    if !framed(f) {
+    if !f.bordered() {
         return area;
     }
     let b = match f {
@@ -127,7 +124,16 @@ impl<S, M: Clone> TabApp<S, M> {
     }
     fn nav_rows(&self) -> Vec<Row> {
         let theme = &self.model.theme;
-        let focus = self.nav_level;
+        let focus = self.nav_level.min(self.page_level());
+        let cell_padding = [
+            &theme.tab_active,
+            &theme.tab_inactive,
+            &theme.tab_selected_muted,
+        ]
+        .into_iter()
+        .map(|s| usize::from(s.padding.left) + usize::from(s.padding.right))
+        .max()
+        .unwrap_or(0);
         let mode = self.model.nav_mode;
         let list_keys = "▴▾ item • ◂▸ level • ⏎ open • ⌫ back";
         let children = |level: usize| {
@@ -254,7 +260,11 @@ impl<S, M: Clone> TabApp<S, M> {
             lines.push(Line::from(line));
             if self.model.navigating {
                 let items = children(focus);
-                let width = items.iter().map(|it| it.1.width() + 6).max().unwrap_or(0);
+                let width = items
+                    .iter()
+                    .map(|it| it.1.width() + 2 + cell_padding)
+                    .max()
+                    .unwrap_or(0);
                 for (i, name, section) in items {
                     let mut line = vec![spaced(shift as u16, Style::new())];
                     line.extend(tab(
@@ -277,7 +287,8 @@ impl<S, M: Clone> TabApp<S, M> {
             let mut grid = vec![Vec::new(); height];
             for l in 0..self.depth() {
                 let items = children(l);
-                let Some(width) = items.iter().map(|it| it.1.width() + 6).max() else {
+                let Some(width) = items.iter().map(|it| it.1.width() + 2 + cell_padding).max()
+                else {
                     continue;
                 };
                 for (r, line) in grid.iter_mut().enumerate() {
@@ -306,7 +317,9 @@ impl<S, M: Clone> TabApp<S, M> {
         } else {
             focus..focus + 1
         } {
-            if expanded && self.model.navigating && l > focus + 1 {
+            if expanded
+                && (self.section_at(l).is_none() || (self.model.navigating && l > focus + 1))
+            {
                 continue;
             }
             let mut line = vec![];
@@ -356,8 +369,17 @@ impl<S, M: Clone> TabApp<S, M> {
         lines
     }
     pub fn footer_line(&self) -> Row {
+        let fallback = || {
+            let theme = &self.model.theme;
+            let style = if self.model.footer_frame == Frame::Fill {
+                theme.footer.patch(theme.footer_fill)
+            } else {
+                theme.footer
+            };
+            Line::styled("Tab: Navigate • Ctrl+Q: Quit", style)
+        };
         let Some(page) = self.page() else {
-            return Line::from("Tab: Navigate • Ctrl+Q: Quit");
+            return fallback();
         };
         let mut labels: BTreeMap<_, _> = self
             .bindings
@@ -368,7 +390,7 @@ impl<S, M: Clone> TabApp<S, M> {
             .collect();
         labels.extend(page.footer.iter().map(|(k, l)| (k.as_str(), l.as_str())));
         if labels.is_empty() {
-            return Line::from("Tab: Navigate • Ctrl+Q: Quit");
+            return fallback();
         }
         let mut ordered = Vec::new();
         for k in ["↑/↓", "←/→", "Enter", "Space", "Tab", "Esc", "q"] {
@@ -399,7 +421,11 @@ impl<S, M: Clone> TabApp<S, M> {
             spans.push(Span::styled(
                 k.to_owned(),
                 if self.glow_key.as_deref() == Some(k) {
-                    theme.footer_glow
+                    if filled {
+                        theme.footer_glow.bg(theme.palette.bg0)
+                    } else {
+                        theme.footer_glow
+                    }
                 } else {
                     key_style
                 },
@@ -423,13 +449,13 @@ impl<S, M: Clone> TabApp<S, M> {
         let nav = self.nav_rows();
         let header = if self.header.is_some() && m.header_height > 0 {
             m.header_height
-                .saturating_add(2 * u16::from(framed(m.header_frame)))
+                .saturating_add(2 * u16::from(m.header_frame.bordered()))
         } else {
             0
         };
         let footer = if m.footer_height > 0 {
             m.footer_height
-                .saturating_add(2 * u16::from(framed(m.footer_frame)))
+                .saturating_add(2 * u16::from(m.footer_frame.bordered()))
         } else {
             0
         };
